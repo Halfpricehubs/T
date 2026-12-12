@@ -2,7 +2,7 @@ import type { Request, Response } from 'express';
 import { db } from '@/server/db/client';
 import { user } from '@/server/db/schema';
 import { count, eq } from 'drizzle-orm';
-import { getAuth } from '@/lib/auth/auth';
+import { getSetupAuth } from '@/lib/auth/auth';
 import { seedDefaultCouriers } from '@/server/lib/couriers-seed';
 
 export default async function handler(req: Request, res: Response) {
@@ -17,7 +17,7 @@ export default async function handler(req: Request, res: Response) {
     if (!email || !password || !name) { res.status(400).json({ error: 'name, email, and password are required.' }); return; }
     if (password.length < 10) { res.status(400).json({ error: 'Password must be at least 10 characters.' }); return; }
 
-    const result = await getAuth().api.signUpEmail({ body: { name, email, password } });
+    const result = await getSetupAuth().api.signUpEmail({ body: { name, email, password } });
     if (!result?.user?.id) { res.status(500).json({ error: 'Account creation failed.' }); return; }
 
     // First account becomes the Super Administrator
