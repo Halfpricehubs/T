@@ -13,7 +13,7 @@ function getDatabaseCredentials() {
       port: Number(url.port || 3306),
       user: decodeURIComponent(url.username),
       password: decodeURIComponent(url.password),
-      database: decodeURIComponent(url.pathname.replace(/^\\//, '')),
+      database: decodeURIComponent(url.pathname.replace(/^\//, '')),
     };
   }
 
@@ -62,7 +62,7 @@ async function main() {
     }
 
     const sql = await readFile(migrationPath, 'utf8');
-    const statements = sql.split(/;\\s*(?:\\r?\\n|$)/).map((part) => part.trim()).filter(Boolean);
+    const statements = sql.split(/;\s*(?:\r?\n|$)/).map((part) => part.trim()).filter(Boolean);
     for (const statement of statements) await connection.query(statement);
 
     for (const [name, statement] of [
