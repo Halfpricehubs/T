@@ -1,9 +1,9 @@
-import type { ReactNode } from 'react';
+import { Fragment, createElement, type ReactNode } from 'react';
 
 /**
  * Standalone compatibility wrapper for Airo's editor-only content-list context.
- * The content values themselves are compiled into the virtual:content module;
- * this wrapper intentionally renders children unchanged in exported deployments.
+ * Content values are compiled into virtual:content; this wrapper renders its
+ * children unchanged in the exported application.
  */
 export function ContentListContext({
   children,
@@ -11,5 +11,5 @@ export function ContentListContext({
   field: string;
   children: ReactNode;
 }) {
-  return <>{children}</>;
+  return createElement(Fragment, null, children);
 }
