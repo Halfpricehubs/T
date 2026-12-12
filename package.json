@@ -20,7 +20,7 @@
     "clean": "rm -rf dist node_modules/.vite",
     "reset": "npm run clean && npm install",
     "start": "cd dist && NODE_ENV=production node server.bundle.mjs",
-    "db:migrate": "tsx scripts/migrate.ts"
+    "db:migrate": "node scripts/migrate.mjs"
   },
   "dependencies": {
     "@dr.pogodin/react-helmet": "~3.1.1",
