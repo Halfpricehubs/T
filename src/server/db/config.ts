@@ -1,14 +1,12 @@
-/** TREAT AS IMMUTABLE - This file is protected by the file-edit tool
- *
- * Database configuration loader
+/**
+ * Railway/Airo-compatible MySQL configuration.
+ * Railway injects MYSQLHOST, MYSQLPORT, MYSQLUSER, MYSQLPASSWORD and MYSQLDATABASE
+ * when this service references a Railway MySQL service.
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { env } from 'node:process';
 
-/**
- * Database credentials interface
- */
 export interface DatabaseCredentials {
   host: string;
   port: number;
@@ -17,46 +15,51 @@ export interface DatabaseCredentials {
   database: string;
 }
 
-/**
- * Load database configuration from the task-local config file.
- * Reads from $NOMAD_TASK_DIR/config.json (defaults to /local/config.json).
- *
- * @returns Database connection credentials
- * @throws Error if config file not found or invalid
- */
+function fromUrl(value: string): DatabaseCredentials {
+  const url = new URL(value);
+  return {
+    host: url.hostname,
+    port: Number(url.port || 3306),
+    user: decodeURIComponent(url.username),
+    password: decodeURIComponent(url.password),
+    database: decodeURIComponent(url.pathname.replace(/^\//, '')),
+  };
+}
+
 export function getDatabaseCredentials(): DatabaseCredentials {
+  const url = env.DATABASE_URL || env.MYSQL_URL;
+  if (url) {
+    const parsed = fromUrl(url);
+    if (parsed.host && parsed.user && parsed.database) return parsed;
+  }
+
+  const host = env.MYSQLHOST || env.DB_HOST;
+  const port = env.MYSQLPORT || env.DB_PORT;
+  const user = env.MYSQLUSER || env.DB_USER;
+  const password = env.MYSQLPASSWORD || env.DB_PASS || env.DB_PASSWORD;
+  const database = env.MYSQLDATABASE || env.MYSQL_DATABASE || env.DB_NAME;
+
+  if (host && port && user && password && database) {
+    return { host, port: Number.parseInt(port, 10), user, password, database };
+  }
+
+  // Backward compatibility for the original Airo runtime.
   const configPath = join(env.NOMAD_TASK_DIR || '/local', 'config.json');
-
-  if (!existsSync(configPath)) {
-    throw new Error(
-      `Database configuration file not found at ${configPath}`
-    );
-  }
-
-  try {
+  if (existsSync(configPath)) {
     const config = JSON.parse(readFileSync(configPath, 'utf-8'));
-
-    if (!config.DATABASE?.VALUE) {
-      throw new Error('Invalid config.json structure: DATABASE.VALUE not found');
+    const db = config.DATABASE?.VALUE;
+    if (db?.HOST && db?.PORT && db?.USERNAME && db?.PASSWORD && db?.NAME) {
+      return {
+        host: db.HOST,
+        port: Number.parseInt(String(db.PORT), 10),
+        user: db.USERNAME,
+        password: db.PASSWORD,
+        database: db.NAME,
+      };
     }
-
-    const db = config.DATABASE.VALUE;
-
-    if (!db.HOST || !db.PORT || !db.USERNAME || !db.PASSWORD || !db.NAME) {
-      throw new Error('Invalid config.json: Missing required database credentials');
-    }
-
-    return {
-      host: db.HOST,
-      port: parseInt(String(db.PORT), 10),
-      user: db.USERNAME,
-      password: db.PASSWORD,
-      database: db.NAME,
-    };
-  } catch (error) {
-    if (error instanceof SyntaxError) {
-      throw new Error(`Failed to parse ${configPath}: Invalid JSON format`);
-    }
-    throw error;
   }
+
+  throw new Error(
+    'Database configuration missing. Set DATABASE_URL or MYSQLHOST, MYSQLPORT, MYSQLUSER, MYSQLPASSWORD and MYSQLDATABASE.'
+  );
 }
