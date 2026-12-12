@@ -40,7 +40,7 @@ export default defineConfig({
       'virtual:format-overrides': path.resolve(__dirname, './src/test/format-overrides-module.ts'),
       'virtual:content-runtime': contentRuntimeAlias,
       '@airo/content': path.resolve(__dirname, './content-lib/src/index.ts'),
-      '@/': path.resolve(__dirname, './src/'),
+      '@/': path.resolve(__dirname, './src') + path.sep,
       '@/components': path.resolve(__dirname, './src/components'),
       '@/lib': path.resolve(__dirname, './src/lib'),
       '@/api': path.resolve(__dirname, './src/server/api'),
