@@ -31,8 +31,8 @@ export default function AdminSetupPage() {
       setError('Passwords do not match.');
       return;
     }
-    if (password.length < 8) {
-      setError('Password must be at least 8 characters.');
+    if (password.length < 10) {
+      setError('Password must be at least 10 characters.');
       return;
     }
     setLoading(true);
@@ -134,7 +134,7 @@ export default function AdminSetupPage() {
                   <input
                     id="password" type={showPassword ? 'text' : 'password'} autoComplete="new-password" required
                     value={password} onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Min. 8 characters"
+                    placeholder="Min. 10 characters"
                     className="w-full pl-9 pr-10 py-2.5 text-sm border border-input rounded-lg bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                   />
                   <button type="button" onClick={() => setShowPassword((v) => !v)}

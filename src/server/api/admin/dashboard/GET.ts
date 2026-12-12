@@ -24,15 +24,15 @@ export default async function handler(req: Request, res: Response) {
       recipientCity: shipments.recipientCity, recipientCountry: shipments.recipientCountry,
       createdAt: shipments.createdAt, updatedAt: shipments.updatedAt, courierName: couriers.name,
     };
-    const list = (extra?: SQL, order = shipments.createdAt) =>
+    const list = (extra?: SQL, order: SQL = desc(shipments.createdAt)) =>
       db.select(cols).from(shipments).leftJoin(couriers, eq(shipments.courierId, couriers.id))
-        .where(extra ? and(...base, extra) : and(...base)).orderBy(desc(order)).limit(6);
+        .where(extra ? and(...base, extra) : and(...base)).orderBy(order).limit(6);
 
     const [created, updated, delivered, exceptions, activity] = await Promise.all([
       list(),
-      list(undefined, shipments.updatedAt),
-      list(eq(shipments.status, 'delivered'), shipments.updatedAt),
-      list(inArray(shipments.status, [...DASHBOARD_GROUPS.exception, ...DASHBOARD_GROUPS.delayed]), shipments.updatedAt),
+      list(undefined, desc(shipments.updatedAt)),
+      list(eq(shipments.status, 'delivered'), desc(shipments.updatedAt)),
+      list(inArray(shipments.status, [...DASHBOARD_GROUPS.exception, ...DASHBOARD_GROUPS.delayed]), desc(shipments.updatedAt)),
       can(admin.role, 'audit.view')
         ? db.select({ id: auditLogs.id, action: auditLogs.action, adminEmail: auditLogs.adminEmail, entityId: auditLogs.entityId, createdAt: auditLogs.createdAt })
             .from(auditLogs).orderBy(desc(auditLogs.id)).limit(8)

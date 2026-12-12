@@ -7,6 +7,8 @@ import HomepageSameAsJsonLd from '@/components/HomepageSameAsJsonLd';
 import { CourierMark } from '@/components/CourierMark';
 import { ContentListContext } from '@airo/content';
 
+const publicSiteUrl = import.meta.env.VITE_PUBLIC_URL || 'https://transvora-app-production.up.railway.app';
+
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: 'easeOut' as const } },
@@ -50,11 +52,11 @@ export default function HomePage() {
       <HomepageSameAsJsonLd />
       <Helmet>
         <title>TRANSVORA — Track Your Shipment With Confidence</title>
-        <meta name="description" content="TRANSVORA is an independent multi-carrier logistics and shipment tracking platform. Track shipments across 18+ global carriers in real time." />
+        <meta name="description" content="TRANSVORA is an independent multi-carrier logistics and shipment tracking platform. Track shipments across multiple carriers with manually maintained updates." />
         <meta property="og:title" content="TRANSVORA — Track Your Shipment With Confidence" />
-        <meta property="og:description" content="Independent multi-carrier logistics and shipment tracking platform. Real-time visibility across global courier networks." />
+        <meta property="og:description" content="Independent multi-carrier logistics and shipment tracking platform with manually maintained shipment updates." />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://tranvora.org" />
+        <meta property="og:url" content={publicSiteUrl} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="TRANSVORA — Track Your Shipment With Confidence" />
         <meta name="twitter:description" content="Independent multi-carrier logistics and shipment tracking platform." />
@@ -62,7 +64,7 @@ export default function HomePage() {
           "@context": "https://schema.org",
           "@type": "WebSite",
           "name": "TRANSVORA",
-          "url": "https://tranvora.org",
+          "url": publicSiteUrl,
           "description": "Independent multi-carrier logistics and shipment tracking platform."
         }).replace(/</g, '\u003c')}</script>
       </Helmet>

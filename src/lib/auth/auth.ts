@@ -1,77 +1,67 @@
 /**
- * BetterAuth Server Configuration
- *
- * Supports both Email/Password and OAuth authentication.
- * Enable/disable methods by uncommenting the relevant sections.
- *
- * Secrets (via getSecret from #airo/secrets):
- * - BETTER_AUTH_SECRET: Session encryption key (auto-generated during install)
- * - OAuth credentials (GOOGLE_CLIENT_ID, etc.) for social login
- *
- * CORS/Trusted Origins:
- * - Only trusts origins matching the server's hostname
+ * BetterAuth server configuration for Railway and Airo deployments.
  */
-
 import { betterAuth } from 'better-auth';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
-
 import { db } from '@/server/db/client';
 import { user, session, account, verification } from '@/server/db/schema';
 import { eq } from 'drizzle-orm';
 import { sendEmail } from '@/server/email';
 import { getSecret } from '#airo/secrets';
 
-// Lazy singleton — betterAuth() must NOT run at module init time.
-//
-// The BETTER_AUTH_SECRET is loaded from the alloc config at runtime, so the
-// auth instance must be constructed after the secrets are available (i.e. on
-// the first HTTP request, not at import time).
-//
-// Pattern mirrors how db/client.ts defers the actual MySQL connection — the
-// pool object is safe to create at init, but anything that reads schema state
-// or secrets must be deferred to request time.
-// Typed from createAuth's real config so Session and User include additionalFields (isAdmin).
 let _auth: ReturnType<typeof createAuth> | null = null;
+let _setupAuth: ReturnType<typeof createAuth> | null = null;
 
 export function getAuth(): ReturnType<typeof createAuth> {
-  _auth ??= createAuth();
+  _auth ??= createAuth(false);
   return _auth;
 }
 
-function createAuth() {
+/**
+ * Internal-only instance used by the one-time setup endpoint. It is never
+ * mounted as a public auth handler; regular authentication keeps sign-up off.
+ */
+export function getSetupAuth(): ReturnType<typeof createAuth> {
+  _setupAuth ??= createAuth(true);
+  return _setupAuth;
+}
+
+function getTrustedOrigins(): string[] {
+  const configured = (process.env.BETTER_AUTH_TRUSTED_ORIGINS || '')
+    .split(',')
+    .map((value) => value.trim())
+    .filter(Boolean);
+  const appUrl = process.env.APP_URL || process.env.PUBLIC_URL || process.env.VITE_PUBLIC_URL;
+  if (appUrl) {
+    try { configured.push(new URL(appUrl).origin); } catch { /* ignore invalid optional URL */ }
+  }
+  const railwayDomain = process.env.RAILWAY_PUBLIC_DOMAIN;
+  if (railwayDomain) configured.push(railwayDomain.startsWith('http') ? new URL(railwayDomain).origin : `https://${railwayDomain}`);
+  return [...new Set(configured)];
+}
+
+function createAuth(allowSignUp = false) {
   const authSecret = getSecret('BETTER_AUTH_SECRET');
   if (!authSecret || typeof authSecret !== 'string') {
-    throw new Error('BETTER_AUTH_SECRET is not set or invalid — run requestSecrets() first');
-  }
-
-  if (!db) {
-    throw new Error('Database not configured. Install the database skill first, then configure auth.');
+    throw new Error('BETTER_AUTH_SECRET is not set. Add a strong secret in the Railway service variables.');
   }
 
   return betterAuth({
-    // Schema passed explicitly — avoids BetterAuth's runtime schema inference.
     database: drizzleAdapter(db, {
       provider: 'mysql',
       schema: { user, session, account, verification },
     }),
-
     secret: authSecret,
-
-    // Session management: 8h absolute lifetime, refreshed at most hourly. "Remember me" (the
-    // rememberMe flag on sign-in) keeps the session across browser restarts; without it the
-    // cookie is a browser-session cookie.
     session: {
       expiresIn: 60 * 60 * 8,
       updateAge: 60 * 60,
     },
-
     databaseHooks: {
       session: {
         create: {
-          // Refuse to start a session for disabled or non-administrator accounts
           before: async (newSession: { userId: string }) => {
-            const [u] = await db.select().from(user).where(eq(user.id, newSession.userId));
-            if (!u || !u.isAdmin || u.accountStatus !== 'active') return false;
+            const [accountUser] = await db.select().from(user).where(eq(user.id, newSession.userId));
+            if (!accountUser || !accountUser.isAdmin || accountUser.accountStatus !== 'active') return false;
             return { data: newSession };
           },
           after: async (newSession: { userId: string }) => {
@@ -80,102 +70,44 @@ function createAuth() {
         },
       },
     },
-
-    // Protect admin status field from user input
     user: {
       additionalFields: {
-        isAdmin: {
-          type: 'boolean',
-          defaultValue: false,
-          input: false,  // Prevent clients from writing this field
-          returned: true,
-        },
-        role: {
-          type: 'string',
-          defaultValue: 'read_only',
-          input: false,  // Roles are only ever set server-side by a Super Administrator
-          returned: true,
-        },
-        accountStatus: {
-          type: 'string',
-          defaultValue: 'active',
-          input: false,
-          returned: true,
-        },
+        isAdmin: { type: 'boolean', defaultValue: false, input: false, returned: true },
+        role: { type: 'string', defaultValue: 'read_only', input: false, returned: true },
+        accountStatus: { type: 'string', defaultValue: 'active', input: false, returned: true },
       },
     },
-
-    // CORS: Trusts .airoapp.ai subdomains and localhost by default.
-    // If your app has a custom domain, add it here or set BETTER_AUTH_TRUSTED_ORIGINS.
     trustedOrigins: (request?: Request) => {
-      if (!request) return [];
-
-      const origin = request.headers.get('origin');
-      if (!origin) return [];
-
+      const allowed = getTrustedOrigins();
+      const origin = request?.headers.get('origin');
+      if (!origin) return allowed;
       try {
-        const originUrl = new URL(origin);
-        const hostname = originUrl.hostname;
-
-        // Trust all airoapp.ai subdomains
-        if (hostname.endsWith('.airoapp.ai') || hostname.endsWith('.test-airoapp.ai')) {
-          return [origin];
-        }
-
-        // Trust localhost for development
-        if (hostname === 'localhost' || hostname === '127.0.0.1') {
-          return [origin];
-        }
-
-        return [];
+        const hostname = new URL(origin).hostname;
+        if (hostname.endsWith('.airoapp.ai') || hostname.endsWith('.test-airoapp.ai') ||
+            hostname === 'localhost' || hostname === '127.0.0.1') return [...allowed, origin];
+        return allowed.includes(new URL(origin).origin) ? allowed : allowed;
       } catch {
-        return [];
+        return allowed;
       }
     },
-
-    // In preview mode the site runs in an iframe embedded by the builder on a different
-    // origin, so cookies need SameSite=None + Secure + Partitioned (CHIPS) for cross-site
-    // access. In publish mode (standalone) we use the safer SameSite=Lax default.
-    ...(process.env.AIRO_PREVIEW === 'true' && {
-      advanced: {
-        defaultCookieAttributes: {
-          sameSite: 'none' as const,
-          secure: true,
-          partitioned: true,
-        },
-      },
-    }),
-
     emailAndPassword: {
       enabled: true,
-      disableSignUp: true,
+      disableSignUp: !allowSignUp,
       minPasswordLength: 10,
-      resetPasswordTokenExpiresIn: 60 * 60, // 1 hour
-      // Password reset email. If the email gateway is unavailable the failure is logged and the
-      // request still returns success so account existence is never revealed.
-      sendResetPassword: async ({ user: u, url }: { user: { email: string; name?: string | null }; url: string }) => {
+      resetPasswordTokenExpiresIn: 60 * 60,
+      sendResetPassword: async ({ user: accountUser, url }: { user: { email: string; name?: string | null }; url: string }) => {
         try {
           await sendEmail({
-            to: u.email,
+            to: accountUser.email,
             subject: 'Reset your TRANSVORA administrator password',
-            text: `Hello ${u.name ?? ''},\n\nUse the link below to choose a new password. It expires in 1 hour.\n\n${url}\n\nIf you did not request this, you can ignore this email.`,
+            text: `Hello ${accountUser.name ?? ''},\n\nUse the link below to choose a new password. It expires in 1 hour.\n\n${url}\n\nIf you did not request this, you can ignore this email.`,
           });
-        } catch (err) {
-          console.error(JSON.stringify({ event: 'auth.reset_email_failed', error: String(err) }));
+        } catch (error) {
+          // Do not reveal whether an administrator account exists when email delivery fails.
+          console.error('auth.reset_email_failed', error instanceof Error ? error.message : String(error));
         }
       },
     },
-
-    // socialProviders: {
-    //   google: {
-    //     clientId: getSecret('GOOGLE_CLIENT_ID') as string,
-    //     clientSecret: getSecret('GOOGLE_CLIENT_SECRET') as string,
-    //   },
-    //   github: {
-    //     clientId: getSecret('GITHUB_CLIENT_ID') as string,
-    //     clientSecret: getSecret('GITHUB_CLIENT_SECRET') as string,
-    //   },
-    // },
   });
 }
 

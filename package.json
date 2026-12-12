@@ -1,5 +1,5 @@
 {
-  "name": "v8-app-template",
+  "name": "transvora",
   "version": "1.0.0",
   "type": "module",
   "imports": {
@@ -19,7 +19,8 @@
     "format": "prettier --write \"src/**/*.{ts,tsx,json,md}\"",
     "clean": "rm -rf dist node_modules/.vite",
     "reset": "npm run clean && npm install",
-    "start": "cd dist && NODE_ENV=production node server.bundle.mjs"
+    "start": "cd dist && NODE_ENV=production node server.bundle.mjs",
+    "db:migrate": "node scripts/migrate.mjs"
   },
   "dependencies": {
     "@dr.pogodin/react-helmet": "~3.1.1",
@@ -145,6 +146,5 @@
     "@esbuild-kit/core-utils": {
       "esbuild": "^0.28.2"
     }
-  },
-  "airoExportStartScript": true
+  }
 }
