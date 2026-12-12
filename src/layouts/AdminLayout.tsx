@@ -56,9 +56,11 @@ export default function AdminLayout({ children, title, breadcrumb }: AdminLayout
       <div className="px-5 py-5 border-b border-primary-foreground/10">
         <Link to="/admin" onClick={() => setSidebarOpen(false)}>
           <img
-            src="/airo-assets/images/logo/horizontal/dark"
+            src="/transvora-logo.png"
             alt="TRANSVORA"
-            className="block h-auto max-h-8 w-auto object-contain"
+            width={1055}
+            height={521}
+            className="block h-12 w-auto object-contain rounded-md bg-white px-2 py-1"
           />
         </Link>
         <p className="text-xs text-primary-foreground/40 mt-1.5">Admin Portal</p>

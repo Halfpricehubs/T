@@ -43,9 +43,11 @@ export default function AdminLoginPage() {
         <div className="w-full max-w-md">
           <div className="text-center mb-8">
             <img
-              src="/airo-assets/images/logo/horizontal/dark"
+              src="/transvora-logo.png"
               alt="TRANSVORA"
-              className="block h-auto max-h-10 w-auto mx-auto object-contain mb-4"
+              width={1055}
+              height={521}
+              className="block h-24 w-auto mx-auto object-contain mb-4 rounded-lg bg-white px-4 py-2 shadow-md"
             />
             <p className="text-primary-foreground/50 text-sm">Administrator Portal</p>
           </div>

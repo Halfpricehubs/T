@@ -64,6 +64,9 @@ export function buildNotificationEmail(ctx: NotificationContext): { subject: str
   const origin = ctx.origin ? escapeHtml(ctx.origin) : '';
   const dest = ctx.destination ? escapeHtml(ctx.destination) : '';
   const trackUrl = ctx.trackingUrl; // validated https: URL, not user input
+  // Logo must be an absolute URL in email; it is served from the same origin as the tracking link
+  let logoSrc = '';
+  try { logoSrc = `${new URL(trackUrl).origin}/transvora-logo-small.png`; } catch { /* fall back to text brand */ }
 
   const subject = `${icon} Shipment ${ctx.transvRef} — ${ctx.statusLabel}`;
 
@@ -91,7 +94,7 @@ export function buildNotificationEmail(ctx: NotificationContext): { subject: str
       <table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:12px;overflow:hidden;border:1px solid #e5e7eb;">
         <tr>
           <td style="background:#001f3f;padding:24px 32px;">
-            <p style="margin:0;color:#ffffff;font-size:22px;font-weight:700;letter-spacing:-0.5px;">TRANSVORA</p>
+            ${logoSrc ? `<img src="${escapeHtml(logoSrc)}" alt="TRANSVORA" width="170" style="display:block;width:170px;height:auto;background:#ffffff;border-radius:6px;padding:6px 10px;border:0;" />` : `<p style="margin:0;color:#ffffff;font-size:22px;font-weight:700;letter-spacing:-0.5px;">TRANSVORA</p>`}
             <p style="margin:4px 0 0;color:#93c5fd;font-size:12px;">Shipment Notification</p>
           </td>
         </tr>

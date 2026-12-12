@@ -23,9 +23,12 @@ export default function Footer() {
           <div className="flex flex-col gap-4">
             <Link to="/">
               <img
-                src="/airo-assets/images/logo/horizontal/dark"
-                alt="TRANSVORA"
-                className="block h-auto max-h-10 w-auto max-w-[180px] object-contain"
+                src="/transvora-logo.png"
+                alt="TRANSVORA — Track, Ship, Deliver"
+                width={1055}
+                height={521}
+                loading="lazy"
+                className="block h-16 w-auto object-contain rounded-md bg-white px-3 py-2 self-start"
               />
             </Link>
             <p className="text-sm text-primary-foreground/60 leading-relaxed max-w-xs">

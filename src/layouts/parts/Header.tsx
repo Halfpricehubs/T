@@ -36,9 +36,11 @@ export default function Header() {
           {/* Logo */}
           <Link to="/" className="flex items-center shrink-0">
             <img
-              src="/airo-assets/images/logo/horizontal/dark"
-              alt="TRANSVORA"
-              className="block h-auto max-h-10 md:max-h-12 w-auto max-w-[200px] object-contain"
+              src="/transvora-logo.png"
+              alt="TRANSVORA — Track, Ship, Deliver"
+              width={1055}
+              height={521}
+              className="block h-10 md:h-12 w-auto object-contain rounded-md bg-white px-2 py-1 shadow-sm"
             />
           </Link>
 
