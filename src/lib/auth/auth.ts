@@ -86,11 +86,16 @@ function createAuth() {
       minPasswordLength: 10,
       resetPasswordTokenExpiresIn: 60 * 60,
       sendResetPassword: async ({ user: accountUser, url }: { user: { email: string; name?: string | null }; url: string }) => {
-        await sendEmail({
-          to: accountUser.email,
-          subject: 'Reset your TRANSVORA administrator password',
-          text: `Hello ${accountUser.name ?? ''},\n\nUse the link below to choose a new password. It expires in 1 hour.\n\n${url}\n\nIf you did not request this, you can ignore this email.`,
-        });
+        try {
+          await sendEmail({
+            to: accountUser.email,
+            subject: 'Reset your TRANSVORA administrator password',
+            text: `Hello ${accountUser.name ?? ''},\n\nUse the link below to choose a new password. It expires in 1 hour.\n\n${url}\n\nIf you did not request this, you can ignore this email.`,
+          });
+        } catch (error) {
+          // Do not reveal whether an administrator account exists when email delivery fails.
+          console.error('auth.reset_email_failed', error instanceof Error ? error.message : String(error));
+        }
       },
     },
   });
