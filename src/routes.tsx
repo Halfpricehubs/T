@@ -1,5 +1,4 @@
 import { RouteObject } from 'react-router';
-import { lazy } from 'react';
 import HomePage from './pages/index';
 import TrackPage from './pages/track';
 import TrackResultPage from './pages/track/[ref]';
