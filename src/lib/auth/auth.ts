@@ -10,10 +10,20 @@ import { sendEmail } from '@/server/email';
 import { getSecret } from '#airo/secrets';
 
 let _auth: ReturnType<typeof createAuth> | null = null;
+let _setupAuth: ReturnType<typeof createAuth> | null = null;
 
 export function getAuth(): ReturnType<typeof createAuth> {
-  _auth ??= createAuth();
+  _auth ??= createAuth(false);
   return _auth;
+}
+
+/**
+ * Internal-only instance used by the one-time setup endpoint. It is never
+ * mounted as a public auth handler; regular authentication keeps sign-up off.
+ */
+export function getSetupAuth(): ReturnType<typeof createAuth> {
+  _setupAuth ??= createAuth(true);
+  return _setupAuth;
 }
 
 function getTrustedOrigins(): string[] {
@@ -30,7 +40,7 @@ function getTrustedOrigins(): string[] {
   return [...new Set(configured)];
 }
 
-function createAuth() {
+function createAuth(allowSignUp = false) {
   const authSecret = getSecret('BETTER_AUTH_SECRET');
   if (!authSecret || typeof authSecret !== 'string') {
     throw new Error('BETTER_AUTH_SECRET is not set. Add a strong secret in the Railway service variables.');
@@ -82,7 +92,7 @@ function createAuth() {
     },
     emailAndPassword: {
       enabled: true,
-      disableSignUp: true,
+      disableSignUp: !allowSignUp,
       minPasswordLength: 10,
       resetPasswordTokenExpiresIn: 60 * 60,
       sendResetPassword: async ({ user: accountUser, url }: { user: { email: string; name?: string | null }; url: string }) => {
