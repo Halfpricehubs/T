@@ -1,0 +1,34 @@
+{
+  "pageTitle": "Audit Logs",
+  "pageDescription": "Full administrator activity trail. All entries are read-only.",
+  "readOnlyBadge": "Read-only",
+  "filters": {
+    "dateFromLabel": "From",
+    "dateToLabel": "To",
+    "actionLabel": "Action",
+    "actionPlaceholder": "e.g. shipment.create",
+    "entityLabel": "Entity",
+    "entityPlaceholder": "e.g. shipments",
+    "adminLabel": "Admin email",
+    "adminPlaceholder": "admin@example.com",
+    "applyButton": "Apply",
+    "clearButton": "Clear"
+  },
+  "table": {
+    "colTimestamp": "Timestamp",
+    "colAdmin": "Admin",
+    "colAction": "Action",
+    "colEntity": "Entity",
+    "colDetail": "Detail",
+    "colIP": "IP Address",
+    "noEntity": "—",
+    "noDetail": "—",
+    "noIP": "—"
+  },
+  "emptyState": "No audit log entries found.",
+  "pagination": {
+    "previous": "Previous",
+    "next": "Next",
+    "pageOf": "Page {page} of {total}"
+  }
+}

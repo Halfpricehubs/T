@@ -1,0 +1,55 @@
+{
+  "hero": {
+    "eyebrow": "How It Works",
+    "heading": "Simple, Transparent Shipment Tracking",
+    "subtext": "TRANSVORA makes it easy to stay informed about your shipment from registration to delivery."
+  },
+  "steps": [
+    {
+      "id": "step-1",
+      "number": "01",
+      "title": "Shipment Is Registered",
+      "description": "When your shipment is accepted, our team registers it in the TRANSVORA system. A unique TRANSVORA reference number (TVR-XXXX-XXXXXX) is generated and assigned to your shipment."
+    },
+    {
+      "id": "step-2",
+      "number": "02",
+      "title": "A Courier Is Selected",
+      "description": "Our administrators select the appropriate carrier for your shipment — whether that's FedEx, DHL, UPS, or another supported courier — and record the original carrier tracking number."
+    },
+    {
+      "id": "step-3",
+      "number": "03",
+      "title": "Tracking Events Are Maintained",
+      "description": "As your shipment moves, our team manually records each tracking milestone: pickup, transit, customs clearance, arrival at facilities, and out-for-delivery status."
+    },
+    {
+      "id": "step-4",
+      "number": "04",
+      "title": "You Access Your Tracking",
+      "description": "Use your TRANSVORA reference number or original carrier tracking number on our tracking page to view your shipment's complete journey and current status at any time."
+    }
+  ],
+  "transparency": {
+    "heading": "Our Commitment to Transparency",
+    "body": [
+      {
+        "id": "tp-1",
+        "text": "TRANSVORA is an independent logistics and shipment management platform. We manually maintain all tracking information based on shipment details and updates entered by our administration team."
+      },
+      {
+        "id": "tp-2",
+        "text": "Tracking updates are not independently verified live carrier scans. For official carrier confirmation, please consult the selected courier directly."
+      },
+      {
+        "id": "tp-3",
+        "text": "We are committed to providing accurate, timely, and honest tracking information to every customer."
+      }
+    ]
+  },
+  "faqTeaser": {
+    "heading": "Have Questions?",
+    "subtext": "Visit our FAQ page for answers to common questions about tracking, shipments, and our services.",
+    "label": "View FAQ"
+  }
+}

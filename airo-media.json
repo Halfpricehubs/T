@@ -1,0 +1,131 @@
+{
+  "pages/home/hero": {
+    "orientations": "horizontal",
+    "graphicalStyles": "photography",
+    "minimumSize": "large",
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/2275600479",
+    "searchQuery": "aerial cargo shipping containers port logistics operations cinematic",
+    "alternatives": [
+      "https://img1.wsimg.com/isteam/getty/1586995412",
+      "https://img1.wsimg.com/isteam/getty/2173942513",
+      "https://img1.wsimg.com/isteam/getty/2221474255",
+      "https://img1.wsimg.com/isteam/getty/1447829821"
+    ],
+    "userModified": false,
+    "createdAt": "2026-12-11T16:22:46.852Z",
+    "lastUpdated": "2026-12-11T16:22:46.852Z",
+    "gettyId": "2275600479",
+    "alternativeGettyIds": [
+      "1586995412",
+      "2173942513",
+      "2221474255",
+      "1447829821"
+    ]
+  },
+  "logo/horizontal": {
+    "mediaType": "logo",
+    "currentUrl": "https://isteam.wsimg.com/genai-assistant-us-west-2/logoagent/customer/986cfd85-32ab-43dd-a0bd-c38b7d9343ed/session/868ff079-c8fd-492b-b0c5-438925e8a14d/horizontal-transparent-0e420d37-2df3-4472-b34a-c1c01616ba55/logo-logo.png",
+    "searchQuery": "horizontal",
+    "alternatives": [
+      "https://isteam.wsimg.com/genai-assistant-us-west-2/logoagent/customer/986cfd85-32ab-43dd-a0bd-c38b7d9343ed/session/a753fc69-5544-40cf-9a21-803d660575a3/transparent-b6eaeb80-4958-4af0-b7be-2629953b928d/logo-logo.png"
+    ],
+    "logoSourceMap": {
+      "https://isteam.wsimg.com/genai-assistant-us-west-2/logoagent/customer/986cfd85-32ab-43dd-a0bd-c38b7d9343ed/session/868ff079-c8fd-492b-b0c5-438925e8a14d/horizontal-transparent-0e420d37-2df3-4472-b34a-c1c01616ba55/logo-logo.png": {
+        "sessionId": "868ff079-c8fd-492b-b0c5-438925e8a14d",
+        "logoId": "0e420d37-2df3-4472-b34a-c1c01616ba55",
+        "groupId": "4586f64e-b8ff-49d6-ae4e-88cd8720faae"
+      },
+      "https://isteam.wsimg.com/genai-assistant-us-west-2/logoagent/customer/986cfd85-32ab-43dd-a0bd-c38b7d9343ed/session/a753fc69-5544-40cf-9a21-803d660575a3/transparent-b6eaeb80-4958-4af0-b7be-2629953b928d/logo-logo.png": {
+        "sessionId": "a753fc69-5544-40cf-9a21-803d660575a3",
+        "logoId": "b6eaeb80-4958-4af0-b7be-2629953b928d",
+        "groupId": "4586f64e-b8ff-49d6-ae4e-88cd8720faae"
+      }
+    },
+    "logoGroupId": "4586f64e-b8ff-49d6-ae4e-88cd8720faae",
+    "solidUrlMap": {
+      "https://isteam.wsimg.com/genai-assistant-us-west-2/logoagent/customer/986cfd85-32ab-43dd-a0bd-c38b7d9343ed/session/868ff079-c8fd-492b-b0c5-438925e8a14d/horizontal-transparent-0e420d37-2df3-4472-b34a-c1c01616ba55/logo-logo.png": "https://isteam.wsimg.com/genai-assistant-us-west-2/logoagent/customer/986cfd85-32ab-43dd-a0bd-c38b7d9343ed/session/868ff079-c8fd-492b-b0c5-438925e8a14d/horizontal-original-0e420d37-2df3-4472-b34a-c1c01616ba55/logo-logo.png",
+      "https://isteam.wsimg.com/genai-assistant-us-west-2/logoagent/customer/986cfd85-32ab-43dd-a0bd-c38b7d9343ed/session/a753fc69-5544-40cf-9a21-803d660575a3/transparent-b6eaeb80-4958-4af0-b7be-2629953b928d/logo-logo.png": "https://isteam.wsimg.com/genai-assistant-us-west-2/logoagent/customer/986cfd85-32ab-43dd-a0bd-c38b7d9343ed/session/a753fc69-5544-40cf-9a21-803d660575a3/original-b6eaeb80-4958-4af0-b7be-2629953b928d/logo-logo.png"
+    },
+    "mockupUrlMap": {
+      "https://isteam.wsimg.com/genai-assistant-us-west-2/logoagent/customer/986cfd85-32ab-43dd-a0bd-c38b7d9343ed/session/868ff079-c8fd-492b-b0c5-438925e8a14d/horizontal-transparent-0e420d37-2df3-4472-b34a-c1c01616ba55/logo-logo.png": "https://isteam.wsimg.com/genai-assistant-us-west-2/logoagent/customer/986cfd85-32ab-43dd-a0bd-c38b7d9343ed/session/868ff079-c8fd-492b-b0c5-438925e8a14d/horizontal-transparent-0e420d37-2df3-4472-b34a-c1c01616ba55/logo-logo.png"
+    },
+    "landscapeMockupUrlMap": {},
+    "productMockupsMap": {
+      "https://isteam.wsimg.com/genai-assistant-us-west-2/logoagent/customer/986cfd85-32ab-43dd-a0bd-c38b7d9343ed/session/868ff079-c8fd-492b-b0c5-438925e8a14d/horizontal-transparent-0e420d37-2df3-4472-b34a-c1c01616ba55/logo-logo.png": [
+        {
+          "type": "mug",
+          "label": "Mug",
+          "url": "https://isteam.wsimg.com/genai-assistant-us-west-2/logoagent/customer/986cfd85-32ab-43dd-a0bd-c38b7d9343ed/session/868ff079-c8fd-492b-b0c5-438925e8a14d/horizontal-mockup-mug-0e420d37-2df3-4472-b34a-c1c01616ba55/logo-logo.png"
+        },
+        {
+          "type": "card",
+          "label": "Business Card",
+          "url": "https://isteam.wsimg.com/genai-assistant-us-west-2/logoagent/customer/986cfd85-32ab-43dd-a0bd-c38b7d9343ed/session/868ff079-c8fd-492b-b0c5-438925e8a14d/horizontal-mockup-card-0e420d37-2df3-4472-b34a-c1c01616ba55/logo-logo.png"
+        },
+        {
+          "type": "tshirt",
+          "label": "T-Shirt",
+          "url": "https://isteam.wsimg.com/genai-assistant-us-west-2/logoagent/customer/986cfd85-32ab-43dd-a0bd-c38b7d9343ed/session/868ff079-c8fd-492b-b0c5-438925e8a14d/horizontal-mockup-tshirt-0e420d37-2df3-4472-b34a-c1c01616ba55/logo-logo.png"
+        },
+        {
+          "type": "box",
+          "label": "Packaging",
+          "url": "https://isteam.wsimg.com/genai-assistant-us-west-2/logoagent/customer/986cfd85-32ab-43dd-a0bd-c38b7d9343ed/session/868ff079-c8fd-492b-b0c5-438925e8a14d/horizontal-mockup-box-0e420d37-2df3-4472-b34a-c1c01616ba55/logo-logo.png"
+        }
+      ]
+    },
+    "productMockups": [
+      {
+        "type": "mug",
+        "label": "Mug",
+        "url": "https://isteam.wsimg.com/genai-assistant-us-west-2/logoagent/customer/986cfd85-32ab-43dd-a0bd-c38b7d9343ed/session/868ff079-c8fd-492b-b0c5-438925e8a14d/horizontal-mockup-mug-0e420d37-2df3-4472-b34a-c1c01616ba55/logo-logo.png"
+      },
+      {
+        "type": "card",
+        "label": "Business Card",
+        "url": "https://isteam.wsimg.com/genai-assistant-us-west-2/logoagent/customer/986cfd85-32ab-43dd-a0bd-c38b7d9343ed/session/868ff079-c8fd-492b-b0c5-438925e8a14d/horizontal-mockup-card-0e420d37-2df3-4472-b34a-c1c01616ba55/logo-logo.png"
+      },
+      {
+        "type": "tshirt",
+        "label": "T-Shirt",
+        "url": "https://isteam.wsimg.com/genai-assistant-us-west-2/logoagent/customer/986cfd85-32ab-43dd-a0bd-c38b7d9343ed/session/868ff079-c8fd-492b-b0c5-438925e8a14d/horizontal-mockup-tshirt-0e420d37-2df3-4472-b34a-c1c01616ba55/logo-logo.png"
+      },
+      {
+        "type": "box",
+        "label": "Packaging",
+        "url": "https://isteam.wsimg.com/genai-assistant-us-west-2/logoagent/customer/986cfd85-32ab-43dd-a0bd-c38b7d9343ed/session/868ff079-c8fd-492b-b0c5-438925e8a14d/horizontal-mockup-box-0e420d37-2df3-4472-b34a-c1c01616ba55/logo-logo.png"
+      }
+    ],
+    "userModified": false,
+    "createdAt": "2026-12-11T16:22:53.699Z",
+    "lastUpdated": "2026-12-11T16:23:26.487Z",
+    "surfaceMode": "light",
+    "generatedForSurfaceColor": "#ffffff",
+    "darkSurfaceUrl": "https://isteam.wsimg.com/genai-assistant-us-west-2/logoagent/customer/986cfd85-32ab-43dd-a0bd-c38b7d9343ed/session/868ff079-c8fd-492b-b0c5-438925e8a14d/horizontal-transparent-0e420d37-2df3-4472-b34a-c1c01616ba55/logo-logo.png",
+    "lightSurfaceUrl": "https://isteam.wsimg.com/genai-assistant-us-west-2/logoagent/customer/986cfd85-32ab-43dd-a0bd-c38b7d9343ed/session/a753fc69-5544-40cf-9a21-803d660575a3/transparent-b6eaeb80-4958-4af0-b7be-2629953b928d/logo-logo.png"
+  },
+  "logo/favicon": {
+    "mediaType": "logo",
+    "currentUrl": "https://isteam.wsimg.com/genai-assistant-us-west-2/logoagent/customer/986cfd85-32ab-43dd-a0bd-c38b7d9343ed/session/af1cc5f9-b546-44b7-ae2e-1edc72a897e5/favicon-transparent-8c8c85fb-5cc5-44a5-b5f7-95b6b939aff7/logo-logo.png",
+    "searchQuery": "favicon",
+    "alternatives": [],
+    "logoSourceMap": {
+      "https://isteam.wsimg.com/genai-assistant-us-west-2/logoagent/customer/986cfd85-32ab-43dd-a0bd-c38b7d9343ed/session/af1cc5f9-b546-44b7-ae2e-1edc72a897e5/favicon-transparent-8c8c85fb-5cc5-44a5-b5f7-95b6b939aff7/logo-logo.png": {
+        "sessionId": "af1cc5f9-b546-44b7-ae2e-1edc72a897e5",
+        "logoId": "8c8c85fb-5cc5-44a5-b5f7-95b6b939aff7",
+        "groupId": "4586f64e-b8ff-49d6-ae4e-88cd8720faae"
+      }
+    },
+    "logoGroupId": "4586f64e-b8ff-49d6-ae4e-88cd8720faae",
+    "solidUrlMap": {
+      "https://isteam.wsimg.com/genai-assistant-us-west-2/logoagent/customer/986cfd85-32ab-43dd-a0bd-c38b7d9343ed/session/af1cc5f9-b546-44b7-ae2e-1edc72a897e5/favicon-transparent-8c8c85fb-5cc5-44a5-b5f7-95b6b939aff7/logo-logo.png": "https://isteam.wsimg.com/genai-assistant-us-west-2/logoagent/customer/986cfd85-32ab-43dd-a0bd-c38b7d9343ed/session/af1cc5f9-b546-44b7-ae2e-1edc72a897e5/favicon-original-8c8c85fb-5cc5-44a5-b5f7-95b6b939aff7/logo-logo.png"
+    },
+    "userModified": false,
+    "createdAt": "2026-12-11T16:23:07.162Z",
+    "lastUpdated": "2026-12-11T16:26:53.993Z",
+    "surfaceMode": "dark",
+    "generatedForSurfaceColor": "#001f3f",
+    "darkSurfaceUrl": "https://isteam.wsimg.com/genai-assistant-us-west-2/logoagent/customer/986cfd85-32ab-43dd-a0bd-c38b7d9343ed/session/af1cc5f9-b546-44b7-ae2e-1edc72a897e5/favicon-transparent-8c8c85fb-5cc5-44a5-b5f7-95b6b939aff7/logo-logo.png"
+  }
+}

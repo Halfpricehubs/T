@@ -1,0 +1,182 @@
+{
+  "hero": {
+    "headline": "Track Your Shipment With Confidence.",
+    "subtext": "Stay informed about your shipment's journey with TRANSVORA. Access shipment information, delivery progress, and tracking updates in one convenient place.",
+    "inputLabel": "Enter tracking number",
+    "inputPlaceholder": "e.g. TVR-2026-000042",
+    "ctaLabel": "Track Shipment",
+    "hint": "Enter your TRANSVORA reference (TVR-XXXX-XXXXXX) or original courier tracking number"
+  },
+  "ticker": {
+    "label": "Sample data",
+    "items": [
+      "● In Transit — TVR-2026-000042 — Chicago, IL → London, UK",
+      "● Delivered — TVR-2026-000038 — New York, NY → Paris, France",
+      "● Out for Delivery — TVR-2026-000051 — Los Angeles, CA",
+      "● Picked Up — TVR-2026-000055 — Toronto, ON → Sydney, AU"
+    ]
+  },
+  "carriers": {
+    "title": "Supported Carriers",
+    "disclaimer": "TRANSVORA is an independent tracking platform and is not affiliated with, owned, or operated by any of the carriers listed above.",
+    "items": [
+      {
+        "id": "1",
+        "name": "FedEx Express"
+      },
+      {
+        "id": "2",
+        "name": "FedEx Ground"
+      },
+      {
+        "id": "3",
+        "name": "UPS"
+      },
+      {
+        "id": "4",
+        "name": "UPS Express"
+      },
+      {
+        "id": "5",
+        "name": "DHL Express"
+      },
+      {
+        "id": "6",
+        "name": "DHL eCommerce"
+      },
+      {
+        "id": "7",
+        "name": "USPS"
+      },
+      {
+        "id": "8",
+        "name": "Aramex"
+      },
+      {
+        "id": "9",
+        "name": "TNT"
+      },
+      {
+        "id": "10",
+        "name": "DPD"
+      },
+      {
+        "id": "11",
+        "name": "Royal Mail"
+      },
+      {
+        "id": "12",
+        "name": "Canada Post"
+      },
+      {
+        "id": "13",
+        "name": "Australia Post"
+      },
+      {
+        "id": "14",
+        "name": "EMS"
+      },
+      {
+        "id": "15",
+        "name": "SF Express"
+      },
+      {
+        "id": "16",
+        "name": "GLS"
+      },
+      {
+        "id": "17",
+        "name": "OnTrac"
+      },
+      {
+        "id": "18",
+        "name": "LaserShip"
+      }
+    ]
+  },
+  "services": {
+    "title": "Our Services",
+    "subtitle": "Comprehensive logistics solutions for businesses and individuals worldwide.",
+    "items": [
+      {
+        "id": "1",
+        "name": "Express Shipping",
+        "description": "Time-critical deliveries handled with priority routing and guaranteed delivery windows."
+      },
+      {
+        "id": "2",
+        "name": "International Shipping",
+        "description": "Cross-border shipment management with customs documentation and global carrier coordination."
+      },
+      {
+        "id": "3",
+        "name": "Domestic Shipping",
+        "description": "Reliable nationwide delivery services with full tracking visibility from pickup to drop-off."
+      },
+      {
+        "id": "4",
+        "name": "Package Tracking",
+        "description": "Real-time shipment status updates accessible via TRANSVORA reference or original courier number."
+      },
+      {
+        "id": "5",
+        "name": "Freight & Cargo",
+        "description": "Large-volume and heavy-freight logistics with dedicated handling and route optimization."
+      },
+      {
+        "id": "6",
+        "name": "Shipment Management",
+        "description": "Centralized dashboard for managing multiple shipments, customers, and courier assignments."
+      }
+    ]
+  },
+  "howItWorks": {
+    "title": "How It Works",
+    "subtitle": "A transparent, four-step process from registration to delivery.",
+    "steps": [
+      {
+        "id": "1",
+        "number": "01",
+        "title": "Shipment is registered",
+        "description": "A new shipment record is created in TRANSVORA with sender, recipient, and package details."
+      },
+      {
+        "id": "2",
+        "number": "02",
+        "title": "A courier is selected",
+        "description": "The appropriate carrier is assigned based on destination, weight, and service level requirements."
+      },
+      {
+        "id": "3",
+        "number": "03",
+        "title": "Tracking events are maintained",
+        "description": "Status updates are logged at each milestone — pickup, transit, customs, out for delivery, and delivered."
+      },
+      {
+        "id": "4",
+        "number": "04",
+        "title": "Customers access tracking",
+        "description": "Recipients track their shipment in real time using the TRANSVORA reference or original courier number."
+      }
+    ]
+  },
+  "stats": {
+    "items": [
+      {
+        "id": "1",
+        "value": "18+",
+        "label": "Supported Carriers"
+      },
+      {
+        "id": "2",
+        "value": "Global",
+        "label": "Destinations"
+      },
+      {
+        "id": "3",
+        "value": "Real-Time",
+        "label": "Updates"
+      }
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "pageTitle": "Notifications",
+  "pageDescription": "Send shipment status updates by email and review send history.",
+  "templatePreview": {
+    "heading": "Template Preview",
+    "statusLabel": "Status:",
+    "tabs": {
+      "html": "Email HTML",
+      "text": "Plain Text",
+      "fallback": "Fallback Message"
+    },
+    "subjectPrefix": "Subject:",
+    "copyButton": "Copy",
+    "copiedButton": "Copied"
+  },
+  "sendForm": {
+    "heading": "Send Notification",
+    "description": "Manually send a status update email to a recipient.",
+    "fields": {
+      "shipmentRef": "Shipment Reference",
+      "status": "Status",
+      "recipientName": "Recipient Name",
+      "recipientEmail": "Recipient Email"
+    },
+    "placeholders": {
+      "shipmentRef": "TVR-2026-000001",
+      "recipientName": "Jane Smith",
+      "recipientEmail": "jane@example.com"
+    },
+    "submitButton": "Send notification",
+    "successMessage": "Notification sent successfully.",
+    "failureMessage": "Email could not be delivered. Use the fallback message below.",
+    "fallbackToggle": "Show fallback message"
+  },
+  "history": {
+    "heading": "Send History",
+    "emptyState": "No notifications sent yet.",
+    "columns": {
+      "shipment": "Shipment",
+      "status": "Status",
+      "recipient": "Recipient",
+      "result": "Result",
+      "sent": "Sent"
+    },
+    "resultLabels": {
+      "sent": "Sent",
+      "failed": "Failed",
+      "skipped": "Skipped"
+    },
+    "pagination": {
+      "previous": "Previous",
+      "next": "Next"
+    }
+  }
+}

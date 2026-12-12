@@ -1,0 +1,27 @@
+{
+  "pageTitle": "Reports & Analytics",
+  "pageDescription": "Shipment totals, delivery trends, and performance metrics across couriers, countries, and statuses.",
+  "filters": {
+    "dateFromLabel": "From",
+    "dateToLabel": "To",
+    "applyButton": "Apply",
+    "exportButton": "Export CSV"
+  },
+  "summary": {
+    "totalShipments": "Total Shipments",
+    "deliveryRate": "Delivery Rate",
+    "inTransit": "In Transit",
+    "exceptions": "Exceptions / Delayed"
+  },
+  "sections": {
+    "byStatus": "Shipments by Status",
+    "byCourier": "Shipments by Courier",
+    "byOrigin": "Top Origin Countries",
+    "byDestination": "Top Destination Countries",
+    "byService": "By Service Type",
+    "trend": "Daily Shipment Trend"
+  },
+  "emptyState": "No shipments found for the selected date range.",
+  "loadingText": "Loading report…",
+  "noData": "No data"
+}

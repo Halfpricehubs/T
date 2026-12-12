@@ -1,0 +1,117 @@
+{
+  "title": "Privacy Policy",
+  "lastUpdated": "December 2026",
+  "intro": "TRANSVORA is committed to protecting your privacy. This Privacy Policy explains how we collect, use, and safeguard information when you use our platform.",
+  "sections": [
+    {
+      "id": "priv-1",
+      "heading": "Information We Collect",
+      "body": [
+        {
+          "id": "priv-1a",
+          "text": "When you use our tracking service, we may collect your IP address and browser information for security and analytics purposes."
+        },
+        {
+          "id": "priv-1b",
+          "text": "When you submit a contact inquiry, we collect your name, email address, and the content of your message."
+        },
+        {
+          "id": "priv-1c",
+          "text": "Shipment information — including sender and recipient details — is collected and stored for the purpose of managing and tracking shipments."
+        }
+      ]
+    },
+    {
+      "id": "priv-2",
+      "heading": "How We Use Your Information",
+      "body": [
+        {
+          "id": "priv-2a",
+          "text": "To provide shipment tracking and management services."
+        },
+        {
+          "id": "priv-2b",
+          "text": "To respond to your inquiries and support requests."
+        },
+        {
+          "id": "priv-2c",
+          "text": "To improve the security and functionality of our platform."
+        },
+        {
+          "id": "priv-2d",
+          "text": "To comply with applicable legal obligations."
+        }
+      ]
+    },
+    {
+      "id": "priv-3",
+      "heading": "Information We Do Not Disclose Publicly",
+      "body": [
+        {
+          "id": "priv-3a",
+          "text": "Full residential or business addresses are never displayed on public tracking pages."
+        },
+        {
+          "id": "priv-3b",
+          "text": "Personal telephone numbers and email addresses are never shown publicly."
+        },
+        {
+          "id": "priv-3c",
+          "text": "Internal administrator notes and audit information are strictly confidential."
+        }
+      ]
+    },
+    {
+      "id": "priv-4",
+      "heading": "Data Sharing",
+      "body": [
+        {
+          "id": "priv-4a",
+          "text": "We do not sell, rent, or share your personal information with third parties for marketing purposes."
+        },
+        {
+          "id": "priv-4b",
+          "text": "We may share information with service providers who assist in operating our platform, subject to confidentiality obligations."
+        },
+        {
+          "id": "priv-4c",
+          "text": "We may disclose information when required by law or to protect the rights and safety of TRANSVORA and its users."
+        }
+      ]
+    },
+    {
+      "id": "priv-5",
+      "heading": "Data Security",
+      "body": [
+        {
+          "id": "priv-5a",
+          "text": "We implement appropriate technical and organizational measures to protect your information against unauthorized access, alteration, disclosure, or destruction."
+        },
+        {
+          "id": "priv-5b",
+          "text": "No method of transmission over the internet is 100% secure. We strive to use commercially acceptable means to protect your data."
+        }
+      ]
+    },
+    {
+      "id": "priv-6",
+      "heading": "Cookies",
+      "body": [
+        {
+          "id": "priv-6a",
+          "text": "Our platform may use cookies and similar technologies to improve your experience. You can configure your browser to refuse cookies, though some features may not function correctly."
+        }
+      ]
+    },
+    {
+      "id": "priv-7",
+      "heading": "Contact",
+      "body": [
+        {
+          "id": "priv-7a",
+          "text": "If you have questions about this Privacy Policy or how we handle your information, please contact us through our Contact page."
+        }
+      ]
+    }
+  ]
+}

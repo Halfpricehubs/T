@@ -1,0 +1,82 @@
+{
+  "hero": {
+    "eyebrow": "FAQ",
+    "heading": "Frequently Asked Questions",
+    "subtext": "Find answers to common questions about TRANSVORA, shipment tracking, and our services."
+  },
+  "categories": [
+    {
+      "id": "cat-tracking",
+      "title": "Tracking",
+      "questions": [
+        {
+          "id": "faq-1",
+          "question": "How do I track my shipment?",
+          "answer": "Enter your TRANSVORA reference number (TVR-XXXX-XXXXXX) or your original carrier tracking number in the tracking search box on our homepage or Track Shipment page. Your shipment's current status and full tracking history will be displayed."
+        },
+        {
+          "id": "faq-2",
+          "question": "What is a TRANSVORA reference number?",
+          "answer": "A TRANSVORA reference number is a unique identifier assigned to every shipment registered in our system. It follows the format TVR-YYYY-XXXXXX (e.g., TVR-2026-000042). You can use this number to track your shipment on our platform."
+        },
+        {
+          "id": "faq-3",
+          "question": "Can I track using the original carrier tracking number?",
+          "answer": "Yes. You can track your shipment using either your TRANSVORA reference number or the original carrier tracking number provided by the courier handling your shipment."
+        },
+        {
+          "id": "faq-4",
+          "question": "Why hasn't my tracking information updated?",
+          "answer": "TRANSVORA manually maintains all tracking information. Updates are recorded by our administration team as your shipment progresses. If you believe an update is overdue, please contact us with your tracking reference."
+        },
+        {
+          "id": "faq-5",
+          "question": "How is TRANSVORA tracking different from carrier tracking?",
+          "answer": "TRANSVORA is an independent platform. Our team manually records tracking events based on shipment information and updates. These are not automatically synchronized live carrier scans. For official carrier confirmation, please consult the selected courier directly."
+        }
+      ]
+    },
+    {
+      "id": "cat-shipments",
+      "title": "Shipments",
+      "questions": [
+        {
+          "id": "faq-6",
+          "question": "Which carriers does TRANSVORA support?",
+          "answer": "TRANSVORA supports 18+ global carriers including FedEx Express, FedEx Ground, UPS, UPS Express, DHL Express, DHL eCommerce, USPS, Aramex, TNT, DPD, Royal Mail, Canada Post, Australia Post, EMS, SF Express, GLS, OnTrac, and LaserShip."
+        },
+        {
+          "id": "faq-7",
+          "question": "Do I need an account to track my shipment?",
+          "answer": "No. Public tracking pages are accessible to anyone with a valid TRANSVORA reference number or carrier tracking number. No login or account is required."
+        },
+        {
+          "id": "faq-8",
+          "question": "Can I share my tracking link?",
+          "answer": "Yes. Every shipment has a unique shareable tracking URL. You can copy and share this link via messaging apps, email, or any other channel. Anyone with the link can view the public tracking information for that shipment."
+        }
+      ]
+    },
+    {
+      "id": "cat-privacy",
+      "title": "Privacy & Data",
+      "questions": [
+        {
+          "id": "faq-9",
+          "question": "What personal information is shown on public tracking pages?",
+          "answer": "Public tracking pages display only shipment status, tracking history, origin city and country, destination city and country, and estimated delivery information. Full addresses, phone numbers, email addresses, and other personal details are never shown publicly."
+        },
+        {
+          "id": "faq-10",
+          "question": "How does TRANSVORA handle my personal data?",
+          "answer": "TRANSVORA collects and stores only the information necessary to manage and track your shipment. We do not sell or share personal data with third parties for marketing purposes. Please review our Privacy Policy for full details."
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "heading": "Still Have Questions?",
+    "subtext": "Our team is happy to help with any questions not covered here.",
+    "label": "Contact Us"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "hero": {
+    "eyebrow": "About TRANSVORA",
+    "heading": "Moving Shipments. Connecting Destinations.",
+    "subtext": "TRANSVORA is an independent logistics and shipment management platform built to give businesses and individuals professional-grade tracking and delivery coordination."
+  },
+  "mission": {
+    "heading": "Our Mission",
+    "body": [
+      {
+        "id": "m-1",
+        "text": "TRANSVORA was founded on a simple belief: every shipment deserves professional management and transparent tracking, regardless of which carrier handles the physical delivery."
+      },
+      {
+        "id": "m-2",
+        "text": "We bridge the gap between multiple carriers and our customers by providing a single, consistent platform for shipment registration, tracking, and delivery confirmation."
+      },
+      {
+        "id": "m-3",
+        "text": "Our team manually maintains every tracking record with accuracy and care, ensuring that the information you see reflects the true status of your shipment."
+      }
+    ]
+  },
+  "values": [
+    {
+      "id": "v-1",
+      "title": "Transparency",
+      "description": "We clearly communicate how our tracking works. Every tracking page includes a notice explaining that updates are manually maintained by our team."
+    },
+    {
+      "id": "v-2",
+      "title": "Accuracy",
+      "description": "Our administrators verify and record every tracking event with precision, ensuring your shipment history is complete and reliable."
+    },
+    {
+      "id": "v-3",
+      "title": "Professionalism",
+      "description": "From our platform design to our customer communications, we hold ourselves to the standards of the world's leading logistics companies."
+    },
+    {
+      "id": "v-4",
+      "title": "Privacy",
+      "description": "We protect customer information rigorously. Personal details are never exposed on public tracking pages."
+    }
+  ],
+  "platform": {
+    "heading": "The TRANSVORA Platform",
+    "body": [
+      {
+        "id": "p-1",
+        "text": "Our platform supports 18+ global carriers including FedEx, DHL, UPS, USPS, Aramex, Royal Mail, and more. Administrators can register shipments, assign carriers, and manually record every tracking milestone."
+      },
+      {
+        "id": "p-2",
+        "text": "Customers receive a unique TRANSVORA reference number and a shareable tracking URL for every shipment, accessible without requiring an account or login."
+      }
+    ]
+  },
+  "cta": {
+    "heading": "Track a Shipment",
+    "subtext": "Have a TRANSVORA reference number? Track your shipment now.",
+    "label": "Track Now"
+  }
+}

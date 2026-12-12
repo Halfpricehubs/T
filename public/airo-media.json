@@ -1,0 +1,17 @@
+{
+  "pages/home/hero": {
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/2275600479"
+  },
+  "logo/horizontal": {
+    "mediaType": "logo",
+    "currentUrl": "https://isteam.wsimg.com/genai-assistant-us-west-2/logoagent/customer/986cfd85-32ab-43dd-a0bd-c38b7d9343ed/session/868ff079-c8fd-492b-b0c5-438925e8a14d/horizontal-transparent-0e420d37-2df3-4472-b34a-c1c01616ba55/logo-logo.png",
+    "lightSurfaceUrl": "https://isteam.wsimg.com/genai-assistant-us-west-2/logoagent/customer/986cfd85-32ab-43dd-a0bd-c38b7d9343ed/session/a753fc69-5544-40cf-9a21-803d660575a3/transparent-b6eaeb80-4958-4af0-b7be-2629953b928d/logo-logo.png",
+    "darkSurfaceUrl": "https://isteam.wsimg.com/genai-assistant-us-west-2/logoagent/customer/986cfd85-32ab-43dd-a0bd-c38b7d9343ed/session/868ff079-c8fd-492b-b0c5-438925e8a14d/horizontal-transparent-0e420d37-2df3-4472-b34a-c1c01616ba55/logo-logo.png"
+  },
+  "logo/favicon": {
+    "mediaType": "logo",
+    "currentUrl": "https://isteam.wsimg.com/genai-assistant-us-west-2/logoagent/customer/986cfd85-32ab-43dd-a0bd-c38b7d9343ed/session/af1cc5f9-b546-44b7-ae2e-1edc72a897e5/favicon-transparent-8c8c85fb-5cc5-44a5-b5f7-95b6b939aff7/logo-logo.png",
+    "darkSurfaceUrl": "https://isteam.wsimg.com/genai-assistant-us-west-2/logoagent/customer/986cfd85-32ab-43dd-a0bd-c38b7d9343ed/session/af1cc5f9-b546-44b7-ae2e-1edc72a897e5/favicon-transparent-8c8c85fb-5cc5-44a5-b5f7-95b6b939aff7/logo-logo.png"
+  }
+}

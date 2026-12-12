@@ -1,0 +1,81 @@
+{
+  "hero": {
+    "eyebrow": "Our Services",
+    "heading": "Comprehensive Shipping & Logistics Solutions",
+    "subtext": "TRANSVORA provides professional shipment management and multi-carrier tracking services for businesses and individuals worldwide."
+  },
+  "services": [
+    {
+      "id": "svc-1",
+      "title": "Express Shipping",
+      "description": "Time-critical shipments handled with priority. We coordinate with leading express carriers to ensure your packages reach their destination as quickly as possible.",
+      "icon": "zap"
+    },
+    {
+      "id": "svc-2",
+      "title": "International Shipping",
+      "description": "Cross-border logistics made simple. We manage documentation, customs coordination, and carrier selection for seamless international delivery.",
+      "icon": "globe"
+    },
+    {
+      "id": "svc-3",
+      "title": "Domestic Shipping",
+      "description": "Reliable nationwide delivery across all major regions. We work with trusted domestic carriers to move your shipments efficiently.",
+      "icon": "map-pin"
+    },
+    {
+      "id": "svc-4",
+      "title": "Package Tracking",
+      "description": "Real-time visibility into your shipment's journey. Access detailed tracking history, status updates, and delivery confirmation through our platform.",
+      "icon": "search"
+    },
+    {
+      "id": "svc-5",
+      "title": "Freight & Cargo",
+      "description": "Large-scale freight and cargo management for commercial shipments. We coordinate with specialized freight carriers for oversized and high-volume loads.",
+      "icon": "package"
+    },
+    {
+      "id": "svc-6",
+      "title": "Shipment Management",
+      "description": "End-to-end shipment lifecycle management. From registration to delivery confirmation, every step is tracked and documented in our system.",
+      "icon": "clipboard"
+    },
+    {
+      "id": "svc-7",
+      "title": "Delivery Coordination",
+      "description": "We coordinate with multiple carriers to optimize delivery routes and schedules, ensuring your shipments arrive on time and in perfect condition.",
+      "icon": "truck"
+    }
+  ],
+  "carriers": {
+    "heading": "Supported Carriers",
+    "subtext": "TRANSVORA works with 18+ leading global carriers to provide comprehensive shipping coverage.",
+    "names": [
+      "FedEx Express",
+      "FedEx Ground",
+      "UPS",
+      "UPS Express",
+      "DHL Express",
+      "DHL eCommerce",
+      "USPS",
+      "Aramex",
+      "TNT",
+      "DPD",
+      "Royal Mail",
+      "Canada Post",
+      "Australia Post",
+      "EMS",
+      "SF Express",
+      "GLS",
+      "OnTrac",
+      "LaserShip"
+    ]
+  },
+  "cta": {
+    "heading": "Ready to Ship?",
+    "subtext": "Track an existing shipment or contact our team to get started with TRANSVORA.",
+    "primaryLabel": "Track a Shipment",
+    "secondaryLabel": "Contact Us"
+  }
+}

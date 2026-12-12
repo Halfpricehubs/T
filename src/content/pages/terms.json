@@ -1,0 +1,115 @@
+{
+  "title": "Terms and Conditions",
+  "lastUpdated": "December 2026",
+  "intro": "These Terms and Conditions govern your use of the TRANSVORA platform. By accessing or using our services, you agree to be bound by these terms.",
+  "sections": [
+    {
+      "id": "terms-1",
+      "heading": "About TRANSVORA",
+      "body": [
+        {
+          "id": "terms-1a",
+          "text": "TRANSVORA is an independent logistics and shipment management platform. We manually maintain shipment and tracking information on behalf of our clients."
+        },
+        {
+          "id": "terms-1b",
+          "text": "TRANSVORA is not affiliated with, endorsed by, or a subsidiary of any carrier or courier company referenced on this platform."
+        }
+      ]
+    },
+    {
+      "id": "terms-2",
+      "heading": "Tracking Information",
+      "body": [
+        {
+          "id": "terms-2a",
+          "text": "All tracking information displayed on TRANSVORA is manually entered and maintained by our administration team. It is not independently verified live carrier data."
+        },
+        {
+          "id": "terms-2b",
+          "text": "TRANSVORA makes reasonable efforts to ensure the accuracy of tracking information but does not guarantee that all information is complete, current, or error-free."
+        },
+        {
+          "id": "terms-2c",
+          "text": "For official carrier confirmation of delivery status, please consult the selected courier directly."
+        }
+      ]
+    },
+    {
+      "id": "terms-3",
+      "heading": "Acceptable Use",
+      "body": [
+        {
+          "id": "terms-3a",
+          "text": "You may use TRANSVORA to track shipments and access information about our services."
+        },
+        {
+          "id": "terms-3b",
+          "text": "You must not use TRANSVORA for any unlawful purpose or in any way that could damage, disable, or impair the platform."
+        },
+        {
+          "id": "terms-3c",
+          "text": "Automated scraping, crawling, or bulk querying of our tracking system without authorization is prohibited."
+        }
+      ]
+    },
+    {
+      "id": "terms-4",
+      "heading": "Intellectual Property",
+      "body": [
+        {
+          "id": "terms-4a",
+          "text": "The TRANSVORA name, logo, platform design, and content are the property of TRANSVORA and are protected by applicable intellectual property laws."
+        },
+        {
+          "id": "terms-4b",
+          "text": "Carrier names and logos referenced on this platform are the property of their respective owners and are used for identification purposes only."
+        }
+      ]
+    },
+    {
+      "id": "terms-5",
+      "heading": "Limitation of Liability",
+      "body": [
+        {
+          "id": "terms-5a",
+          "text": "TRANSVORA is provided on an 'as is' basis. We make no warranties, express or implied, regarding the accuracy, reliability, or availability of the platform."
+        },
+        {
+          "id": "terms-5b",
+          "text": "To the fullest extent permitted by law, TRANSVORA shall not be liable for any indirect, incidental, or consequential damages arising from your use of the platform."
+        }
+      ]
+    },
+    {
+      "id": "terms-6",
+      "heading": "Privacy",
+      "body": [
+        {
+          "id": "terms-6a",
+          "text": "Your use of TRANSVORA is also governed by our Privacy Policy, which is incorporated into these Terms and Conditions by reference."
+        }
+      ]
+    },
+    {
+      "id": "terms-7",
+      "heading": "Changes to These Terms",
+      "body": [
+        {
+          "id": "terms-7a",
+          "text": "We may update these Terms and Conditions from time to time. Continued use of the platform after changes are posted constitutes your acceptance of the revised terms."
+        }
+      ]
+    },
+    {
+      "id": "terms-8",
+      "heading": "Contact",
+      "body": [
+        {
+          "id": "terms-8a",
+          "text": "If you have questions about these Terms and Conditions, please contact us through our Contact page."
+        }
+      ]
+    }
+  ]
+}

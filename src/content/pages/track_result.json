@@ -1,0 +1,18 @@
+{
+  "transparencyNotice": "TRANSVORA is an independent tracking platform. Tracking data is maintained by TRANSVORA operators and is not sourced directly from carrier systems in real time.",
+  "notFoundHeading": "Shipment Not Found",
+  "notFoundText": "No shipment record was found for this reference. Please check the number and try again.",
+  "trackAnotherLabel": "Track Another Shipment",
+  "shareLabel": "Share Tracking Link",
+  "copiedLabel": "Link copied!",
+  "statusLabels": {
+    "registered": "Registered",
+    "picked_up": "Picked Up",
+    "in_transit": "In Transit",
+    "out_for_delivery": "Out for Delivery",
+    "delivered": "Delivered",
+    "delayed": "Delayed",
+    "exception": "Exception",
+    "returned": "Returned"
+  }
+}

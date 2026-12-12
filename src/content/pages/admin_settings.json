@@ -1,0 +1,50 @@
+{
+  "pageTitle": "Settings",
+  "tabs": {
+    "website": "Website",
+    "account": "Account & Security"
+  },
+  "website": {
+    "sectionCompany": "Company Information",
+    "sectionBranding": "Branding & Tracking",
+    "sectionDateTime": "Date & Time",
+    "fields": {
+      "companyName": "Company Name",
+      "companyTagline": "Tagline",
+      "supportEmail": "Support Email",
+      "supportPhone": "Support Phone",
+      "websiteUrl": "Website URL",
+      "trackingPrefix": "Tracking Reference Prefix",
+      "trackingPrefixHint": "Used when generating new shipment references (e.g. TVR)",
+      "timezone": "Default Timezone",
+      "dateFormat": "Date Format",
+      "timeFormat": "Time Format",
+      "currency": "Currency",
+      "footerText": "Footer Text"
+    },
+    "saveButton": "Save Changes",
+    "savedMessage": "Settings saved successfully.",
+    "errorMessage": "Failed to save settings. Please try again."
+  },
+  "account": {
+    "sectionProfile": "Admin Profile",
+    "sectionPassword": "Change Password",
+    "sectionDanger": "Danger Zone",
+    "fields": {
+      "name": "Display Name",
+      "email": "Email Address",
+      "currentPassword": "Current Password",
+      "newPassword": "New Password",
+      "confirmPassword": "Confirm New Password"
+    },
+    "updateProfileButton": "Update Profile",
+    "changePasswordButton": "Change Password",
+    "profileSaved": "Profile updated.",
+    "passwordSaved": "Password changed successfully.",
+    "passwordMismatch": "New passwords do not match.",
+    "passwordTooShort": "Password must be at least 8 characters.",
+    "signOutAllButton": "Sign Out All Sessions",
+    "signOutAllConfirm": "This will sign out all active admin sessions. Continue?",
+    "signOutAllDone": "All sessions signed out."
+  }
+}

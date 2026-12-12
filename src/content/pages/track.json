@@ -1,0 +1,10 @@
+{
+  "heading": "Track Your Shipment",
+  "subtext": "Enter your TRANSVORA reference number or original courier tracking number below.",
+  "inputLabel": "Tracking Reference",
+  "inputPlaceholder": "e.g. TVR-2026-000042",
+  "ctaLabel": "Track",
+  "hint": "Enter your TRANSVORA reference (TVR-XXXX-XXXXXX) or original courier tracking number.",
+  "demoLabel": "Demo references",
+  "transparencyNotice": "TRANSVORA is an independent tracking platform. Tracking data is maintained by TRANSVORA operators and is not sourced directly from carrier systems in real time."
+}

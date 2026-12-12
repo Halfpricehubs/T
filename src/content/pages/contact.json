@@ -1,0 +1,33 @@
+{
+  "hero": {
+    "eyebrow": "Contact Us",
+    "heading": "Get in Touch With TRANSVORA",
+    "subtext": "Have a question about your shipment or our services? Our team is here to help."
+  },
+  "form": {
+    "nameLabel": "Full Name",
+    "emailLabel": "Email Address",
+    "subjectLabel": "Subject",
+    "messageLabel": "Message",
+    "submitLabel": "Send Message",
+    "successHeading": "Message Sent",
+    "successText": "Thank you for contacting TRANSVORA. We'll get back to you as soon as possible.",
+    "subjectOptions": [
+      "Shipment Inquiry",
+      "Tracking Issue",
+      "General Question",
+      "Service Information",
+      "Other"
+    ]
+  },
+  "info": {
+    "heading": "Other Ways to Reach Us",
+    "trackingNote": "For shipment tracking, please use our tracking page with your TRANSVORA reference number or original carrier tracking number.",
+    "trackingLabel": "Track a Shipment",
+    "responseTime": "We aim to respond to all inquiries within 1–2 business days."
+  },
+  "faqNote": {
+    "text": "Looking for quick answers? Check our FAQ page for common questions about tracking and our services.",
+    "label": "View FAQ"
+  }
+}
