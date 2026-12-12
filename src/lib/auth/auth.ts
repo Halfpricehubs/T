@@ -60,6 +60,9 @@ function createAuth(allowSignUp = false) {
       session: {
         create: {
           before: async (newSession: { userId: string }) => {
+            // The private setup auth instance must be able to verify the first
+            // account before it is promoted. This instance is never publicly mounted.
+            if (allowSignUp) return { data: newSession };
             const [accountUser] = await db.select().from(user).where(eq(user.id, newSession.userId));
             if (!accountUser || !accountUser.isAdmin || accountUser.accountStatus !== 'active') return false;
             return { data: newSession };
