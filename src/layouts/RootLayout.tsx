@@ -1,6 +1,6 @@
 import { Helmet } from '@dr.pogodin/react-helmet';
 import { type ReactElement } from 'react';
-import { ScrollRestoration } from 'react-router';
+import { ScrollRestoration, useLocation } from 'react-router';
 
 import Footer from '@/layouts/parts/Footer';
 import Header from '@/layouts/parts/Header';
@@ -20,6 +20,9 @@ interface RootLayoutProps {
 }
 
 export default function RootLayout({ children }: RootLayoutProps) {
+  const { pathname } = useLocation();
+  const isAdminRoute = pathname === '/admin' || pathname.startsWith('/admin/');
+
   return (
     <Website>
       <Helmet>
@@ -27,9 +30,9 @@ export default function RootLayout({ children }: RootLayoutProps) {
         <meta name="description" content="TRANSVORA" />
       </Helmet>
       <ScrollRestoration />
-      <Header />
+      {!isAdminRoute && <Header />}
       {children}
-      <Footer />
+      {!isAdminRoute && <Footer />
     </Website>
   );
 }
