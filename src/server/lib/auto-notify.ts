@@ -21,6 +21,7 @@ interface AutoNotifyParams {
   transvRef: string;
   newStatus: string;
   baseUrl: string; // e.g. "https://transvora.org"
+  customBodyNote?: string;
 }
 
 interface Recipient {
@@ -29,7 +30,7 @@ interface Recipient {
 }
 
 export async function triggerAutoNotification(params: AutoNotifyParams): Promise<void> {
-  const { shipmentId, transvRef, newStatus, baseUrl } = params;
+  const { shipmentId, transvRef, newStatus, baseUrl, customBodyNote } = params;
 
   try {
     // 1. Check if a rule exists and is enabled for this status
@@ -105,7 +106,7 @@ export async function triggerAutoNotification(params: AutoNotifyParams): Promise
         destination,
         trackingUrl,
         // Pass custom body note so template can append it
-        customBodyNote: rule.customBodyNote ?? undefined,
+        customBodyNote: [rule.customBodyNote, customBodyNote].filter(Boolean).join('\n\n') || undefined,
       };
 
       const { subject: defaultSubject, html, text } = buildNotificationEmail(ctx);
