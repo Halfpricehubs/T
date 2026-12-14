@@ -32,7 +32,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
       <ScrollRestoration />
       {!isAdminRoute && <Header />}
       {children}
-      {!isAdminRoute && <Footer />
+      {!isAdminRoute && <Footer />}
     </Website>
   );
 }
