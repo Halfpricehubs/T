@@ -19,7 +19,7 @@
     "format": "prettier --write \"src/**/*.{ts,tsx,json,md}\"",
     "clean": "rm -rf dist node_modules/.vite",
     "reset": "npm run clean && npm install",
-    "start": "cd dist && NODE_ENV=production node server.bundle.mjs",
+    "start": "npm run db:migrate && cd dist && NODE_ENV=production node server.bundle.mjs",
     "db:migrate": "node scripts/migrate.mjs"
   },
   "dependencies": {
