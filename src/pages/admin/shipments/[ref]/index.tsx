@@ -276,10 +276,10 @@ function Content() {
           {can('events.write') && !isDraft && (
             <Card title="Update current status">
               {statusSelect(newStatus, setNewStatus, custom, 'status-select')}
-              <label htmlFor="status-additional-message" className="block text-xs font-medium text-muted-foreground mt-3 mb-1">Additional message (optional)</label>
-              <textarea id="status-additional-message" rows={3} maxLength={5000} value={statusMessage} onChange={(e) => setStatusMessage(e.target.value)} placeholder="Add an update for the customer…" className={inp} />
+              <label htmlFor="status-additional-message" className="block text-xs font-semibold text-foreground mt-3 mb-1">Custom note for this shipment (optional)</label>
+              <textarea id="status-additional-message" rows={3} maxLength={5000} value={statusMessage} onChange={(e) => setStatusMessage(e.target.value)} placeholder="Write a one-time update in addition to the preset status message…" className={inp} />
               <button type="button" disabled={saving || (newStatus === s.status && !statusMessage.trim())} onClick={() => void act(async () => { await apiJson(`/api/admin/shipments/${ref}/status`, { method: 'PATCH', json: { status: newStatus, additionalMessage: statusMessage } }); setStatusMessage(''); }, 'Status updated.')} className="mt-3 w-full px-3 py-2 text-sm bg-secondary text-secondary-foreground rounded-lg disabled:opacity-50">Update status</button>
-              <p className="text-xs text-muted-foreground mt-2">The optional message is added to the public tracking history and included in the automatic status email when enabled.</p>
+              <p className="text-xs text-muted-foreground mt-2">This custom note is separate from the preset status message. It is added to the public tracking history and appended to the automatic status email when enabled.</p>
             </Card>
           )}
           <Card title="Share & links">
