@@ -19,6 +19,7 @@ import AdminAuditLogsPage from './pages/admin/audit-logs/index';
 import AdminSettingsPage from './pages/admin/settings/index';
 import AdminReportsPage from './pages/admin/reports/index';
 import AdminNotificationsPage from './pages/admin/notifications/index';
+import AdminMessagesPage from './pages/admin/messages/index';
 import AdminCustomersPage from './pages/admin/customers/index';
 import NewCustomerPage from './pages/admin/customers/new';
 import CustomerDetailPage from './pages/admin/customers/[id]/index';
@@ -68,6 +69,7 @@ export const routes: RouteObject[] = [
   { path: '/admin/audit-logs', element: <AdminAuditLogsPage /> },
   { path: '/admin/settings', element: <AdminSettingsPage /> },
   { path: '/admin/notifications', element: <AdminNotificationsPage /> },
+  { path: '/admin/messages', element: <AdminMessagesPage /> },
   { path: '/admin/customers', element: <AdminCustomersPage /> },
   { path: '/admin/customers/new', element: <NewCustomerPage /> },
   { path: '/admin/customers/:id', element: <CustomerDetailPage /> },
