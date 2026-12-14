@@ -3,7 +3,7 @@ import { Helmet } from '@dr.pogodin/react-helmet';
 import { ProtectedRoute } from '@/lib/auth/auth-client.tsx';
 import AdminLayout from '@/layouts/AdminLayout';
 import { apiJson, useAdminMe } from '@/lib/admin-api';
-import { Send, Loader2, CheckCircle, AlertCircle, Mail } from 'lucide-react';
+import { Send, Loader2, CheckCircle, AlertCircle } from 'lucide-react';
 
 function EmailContent() {
   const { can } = useAdminMe();
