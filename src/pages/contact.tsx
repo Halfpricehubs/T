@@ -11,6 +11,8 @@ export default function ContactPage() {
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [submitError, setSubmitError] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   function validate() {
@@ -22,12 +24,27 @@ export default function ContactPage() {
     return e;
   }
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     const errs = validate();
     if (Object.keys(errs).length) { setErrors(errs); return; }
     setErrors({});
-    setSubmitted(true);
+    setSubmitError('');
+    setSending(true);
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, subject, message }),
+      });
+      const data = await response.json() as { error?: string };
+      if (!response.ok) throw new Error(data.error || 'Could not send your message.');
+      setSubmitted(true);
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : 'Could not send your message. Please try again.');
+    } finally {
+      setSending(false);
+    }
   }
 
   return (
@@ -68,7 +85,7 @@ export default function ContactPage() {
                     <h2 className="text-xl font-bold text-foreground">{contact.form.successHeading}</h2>
                     <p className="text-muted-foreground max-w-sm">{contact.form.successText}</p>
                     <button
-                      onClick={() => { setSubmitted(false); setName(''); setEmail(''); setSubject(''); setMessage(''); }}
+                      onClick={() => { setSubmitted(false); setName(''); setEmail(''); setSubject(''); setMessage(''); setSubmitError(''); }}
                       className="mt-4 text-sm text-secondary hover:underline"
                     >
                       Send another message
@@ -76,6 +93,7 @@ export default function ContactPage() {
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
+                    {submitError && <p role="alert" className="text-sm text-destructive bg-destructive/10 border border-destructive/20 rounded-lg px-4 py-3">{submitError}</p>}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                       <div className="flex flex-col gap-1.5">
                         <label htmlFor="contact-name" className="text-sm font-semibold text-foreground">{contact.form.nameLabel}</label>
@@ -131,9 +149,10 @@ export default function ContactPage() {
                     </div>
                     <button
                       type="submit"
-                      className="self-start px-6 py-3 bg-secondary text-secondary-foreground text-sm font-semibold rounded hover:opacity-90 active:scale-95 transition-all"
+                      disabled={sending}
+                      className="self-start disabled:opacity-60 px-6 py-3 bg-secondary text-secondary-foreground text-sm font-semibold rounded hover:opacity-90 active:scale-95 transition-all"
                     >
-                      {contact.form.submitLabel}
+                      {sending ? 'Sending…' : contact.form.submitLabel}
                     </button>
                   </form>
                 )}
