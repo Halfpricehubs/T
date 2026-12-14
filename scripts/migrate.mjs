@@ -58,12 +58,25 @@ async function main() {
     );
     if (Array.isArray(rows) && rows.length > 0) {
       console.log('Database schema migration 0001 already applied.');
-      return;
     }
 
     const sql = await readFile(migrationPath, 'utf8');
     const statements = sql.split(/;\s*(?:\r?\n|$)/).map((part) => part.trim()).filter(Boolean);
     for (const statement of statements) await connection.query(statement);
+
+
+    await connection.query(`CREATE TABLE IF NOT EXISTS support_messages (
+      id int NOT NULL AUTO_INCREMENT PRIMARY KEY,
+      name varchar(255) NOT NULL,
+      email varchar(255) NOT NULL,
+      subject varchar(255) NOT NULL,
+      message text NOT NULL,
+      status varchar(20) NOT NULL DEFAULT 'unread',
+      admin_reply text NULL,
+      replied_at timestamp NULL,
+      created_at timestamp DEFAULT CURRENT_TIMESTAMP,
+      KEY idx_support_messages_status_created (status, created_at)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`);
 
     for (const [name, statement] of [
       ['audit_logs_no_update', "CREATE TRIGGER audit_logs_no_update BEFORE UPDATE ON audit_logs FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'audit_logs is append-only'"],
