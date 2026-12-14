@@ -58,6 +58,19 @@ async function main() {
     );
     if (Array.isArray(rows) && rows.length > 0) {
       console.log('Database schema migration 0001 already applied.');
+      await connection.query(`CREATE TABLE IF NOT EXISTS support_messages (
+        id int NOT NULL AUTO_INCREMENT PRIMARY KEY,
+        name varchar(255) NOT NULL,
+        email varchar(255) NOT NULL,
+        subject varchar(255) NOT NULL,
+        message text NOT NULL,
+        status varchar(20) NOT NULL DEFAULT 'unread',
+        admin_reply text NULL,
+        replied_at timestamp NULL,
+        created_at timestamp DEFAULT CURRENT_TIMESTAMP,
+        KEY idx_support_messages_status_created (status, created_at)
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`);
+      return;
     }
 
     const sql = await readFile(migrationPath, 'utf8');
