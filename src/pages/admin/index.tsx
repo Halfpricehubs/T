@@ -1,11 +1,11 @@
 import { useEffect, useState, useCallback } from 'react';
 import { Helmet } from '@dr.pogodin/react-helmet';
 import { Link } from 'react-router';
-import { useSession, ProtectedRoute } from '@/lib/auth/auth-client.tsx';
+import { ProtectedRoute } from '@/lib/auth/auth-client.tsx';
 import AdminLayout from '@/layouts/AdminLayout';
 import { StatusBadge } from '@/components/StatusBadge';
 import { apiJson, useAdminMe } from '@/lib/admin-api';
-import { Package, Truck, CheckCircle, Clock, AlertTriangle, ArrowRight, TrendingUp, RefreshCw, FileEdit, PackageCheck, XCircle, Inbox } from 'lucide-react';
+import { Package, Truck, CheckCircle, Clock, AlertTriangle, ArrowRight, TrendingUp, RefreshCw, FileEdit, PackageCheck, XCircle, Inbox, MessageSquare, MailPlus } from 'lucide-react';
 
 interface Row { id: number; transvRef: string; status: string; senderCity: string | null; senderCountry: string | null; recipientCity: string | null; recipientCountry: string | null; courierName: string | null; createdAt: string | null; updatedAt: string | null }
 interface Stats {
@@ -50,7 +50,6 @@ function RecentList({ title, rows, empty }: { title: string; rows: Row[]; empty:
 }
 
 function DashboardContent() {
-  const { user: sessionUser } = useSession();
   const { can } = useAdminMe();
   const [stats, setStats] = useState<Stats | null>(null);
   const [loading, setLoading] = useState(true);
@@ -64,7 +63,6 @@ function DashboardContent() {
   }, []);
   useEffect(() => { void fetchStats(); }, [fetchStats]);
 
-  const firstName = sessionUser?.name?.split(' ')[0] ?? 'Admin';
   const cards = [
     { label: 'Total shipments', value: stats?.total ?? 0, icon: Package, color: 'bg-secondary/10 text-secondary', href: '/admin/shipments' },
     { label: 'Drafts', value: stats?.draft ?? 0, icon: FileEdit, color: 'bg-muted text-muted-foreground', href: '/admin/shipments?status=draft' },
@@ -87,14 +85,17 @@ function DashboardContent() {
     <>
       <Helmet><title>Dashboard — TRANSVORA Admin</title><meta name="robots" content="noindex, nofollow" /></Helmet>
       <h1 className="sr-only">TRANSVORA Admin Dashboard</h1>
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
         <div>
-          <h2 className="text-xl font-bold text-foreground">Welcome back, {firstName}</h2>
-          <p className="text-sm text-muted-foreground mt-0.5">Live figures from your shipment database.</p>
+          <h2 className="text-xl font-bold text-foreground">Operations overview</h2>
+          <p className="text-sm text-muted-foreground mt-0.5">Manage shipments, customer support and customer communications.</p>
         </div>
-        <button onClick={() => void fetchStats()} disabled={loading} className="flex items-center gap-2 px-3 py-2 text-sm text-muted-foreground border border-border rounded-lg hover:bg-muted disabled:opacity-50">
-          <RefreshCw size={14} className={loading ? 'animate-spin' : ''} />Refresh
-        </button>
+        <div className="flex flex-wrap gap-2">
+          {can('shipments.write') && <Link to="/admin/shipments/new" className="inline-flex items-center gap-2 px-3 py-2 text-sm font-semibold rounded-lg bg-secondary text-secondary-foreground"><Package size={14}/>New shipment</Link>}
+          {can('notifications.read') && <Link to="/admin/messages" className="inline-flex items-center gap-2 px-3 py-2 text-sm border border-border rounded-lg hover:bg-muted"><MessageSquare size={14}/>Messages</Link>}
+          {can('notifications.read') && <Link to="/admin/email" className="inline-flex items-center gap-2 px-3 py-2 text-sm border border-border rounded-lg hover:bg-muted"><MailPlus size={14}/>Compose email</Link>}
+          <button onClick={() => void fetchStats()} disabled={loading} className="inline-flex items-center gap-2 px-3 py-2 text-sm text-muted-foreground border border-border rounded-lg hover:bg-muted disabled:opacity-50"><RefreshCw size={14} className={loading ? 'animate-spin' : ''}/>Refresh</button>
+        </div>
       </div>
       {error && <div role="alert" className="bg-destructive/10 border border-destructive/20 text-destructive rounded-lg px-4 py-3 text-sm mb-6">{error}</div>}
 
