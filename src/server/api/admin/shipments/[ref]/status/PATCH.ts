@@ -41,8 +41,10 @@ export default async function handler(req: Request<{ ref: string }>, res: Respon
         createdByName: admin.name ?? admin.email,
       });
     }
-    const proto = (req.headers['x-forwarded-proto'] as string | undefined)?.split(',')[0] ?? req.protocol;
-    void triggerAutoNotification({ shipmentId: s.id, transvRef: s.transvRef, newStatus: status, baseUrl: `${proto}://${req.get('host')}`, customBodyNote: additionalMessage || undefined });
+    if (status !== s.status) {
+      const proto = (req.headers['x-forwarded-proto'] as string | undefined)?.split(',')[0] ?? req.protocol;
+      void triggerAutoNotification({ shipmentId: s.id, transvRef: s.transvRef, newStatus: status, baseUrl: `${proto}://${req.get('host')}`, customBodyNote: additionalMessage || undefined });
+    }
     res.json({ ok: true, eventAdded: Boolean(additionalMessage) });
   } catch (err) {
     res.status(500).json({ error: 'Failed to update status', message: String(err) });
