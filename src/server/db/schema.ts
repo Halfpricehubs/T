@@ -323,3 +323,17 @@ export const customStatuses = mysqlTable('custom_statuses', {
   isActive: int('is_active').notNull().default(1),
   createdAt: timestamp('created_at').defaultNow(),
 });
+
+
+// ── Customer Support Inbox ───────────────────────────────────────────────────
+export const supportMessages = mysqlTable('support_messages', {
+  id: int('id').primaryKey().autoincrement(),
+  name: varchar('name', { length: 255 }).notNull(),
+  email: varchar('email', { length: 255 }).notNull(),
+  subject: varchar('subject', { length: 255 }).notNull(),
+  message: text('message').notNull(),
+  status: varchar('status', { length: 20 }).notNull().default('unread'),
+  adminReply: text('admin_reply'),
+  repliedAt: timestamp('replied_at'),
+  createdAt: timestamp('created_at').defaultNow(),
+}, (t) => [index('idx_support_messages_status_created').on(t.status, t.createdAt)]);
