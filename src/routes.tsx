@@ -20,6 +20,7 @@ import AdminSettingsPage from './pages/admin/settings/index';
 import AdminReportsPage from './pages/admin/reports/index';
 import AdminNotificationsPage from './pages/admin/notifications/index';
 import AdminMessagesPage from './pages/admin/messages/index';
+import AdminEmailPage from './pages/admin/email/index';
 import AdminCustomersPage from './pages/admin/customers/index';
 import NewCustomerPage from './pages/admin/customers/new';
 import CustomerDetailPage from './pages/admin/customers/[id]/index';
@@ -70,6 +71,7 @@ export const routes: RouteObject[] = [
   { path: '/admin/settings', element: <AdminSettingsPage /> },
   { path: '/admin/notifications', element: <AdminNotificationsPage /> },
   { path: '/admin/messages', element: <AdminMessagesPage /> },
+  { path: '/admin/email', element: <AdminEmailPage /> },
   { path: '/admin/customers', element: <AdminCustomersPage /> },
   { path: '/admin/customers/new', element: <NewCustomerPage /> },
   { path: '/admin/customers/:id', element: <CustomerDetailPage /> },
