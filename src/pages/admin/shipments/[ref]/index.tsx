@@ -56,6 +56,7 @@ function Content() {
   const [msg, setMsg] = useState('');
   const [copied, setCopied] = useState('');
   const [newStatus, setNewStatus] = useState('');
+  const [statusMessage, setStatusMessage] = useState('');
   const [form, setForm] = useState<EvForm | null>(null);
   const [editId, setEditId] = useState<number | null>(null);
   const [saving, setSaving] = useState(false);
@@ -275,8 +276,10 @@ function Content() {
           {can('events.write') && !isDraft && (
             <Card title="Update current status">
               {statusSelect(newStatus, setNewStatus, custom, 'status-select')}
-              <button type="button" disabled={newStatus === s.status} onClick={() => void act(() => apiJson(`/api/admin/shipments/${ref}/status`, { method: 'PATCH', json: { status: newStatus } }), 'Status updated.')} className="mt-3 w-full px-3 py-2 text-sm bg-secondary text-secondary-foreground rounded-lg disabled:opacity-50">Update status</button>
-              <p className="text-xs text-muted-foreground mt-2">This changes the status only. Add a tracking event to record details.</p>
+              <label htmlFor="status-additional-message" className="block text-xs font-medium text-muted-foreground mt-3 mb-1">Additional message (optional)</label>
+              <textarea id="status-additional-message" rows={3} maxLength={5000} value={statusMessage} onChange={(e) => setStatusMessage(e.target.value)} placeholder="Add an update for the customer…" className={inp} />
+              <button type="button" disabled={saving || (newStatus === s.status && !statusMessage.trim())} onClick={() => void act(async () => { await apiJson(`/api/admin/shipments/${ref}/status`, { method: 'PATCH', json: { status: newStatus, additionalMessage: statusMessage } }); setStatusMessage(''); }, 'Status updated.')} className="mt-3 w-full px-3 py-2 text-sm bg-secondary text-secondary-foreground rounded-lg disabled:opacity-50">Update status</button>
+              <p className="text-xs text-muted-foreground mt-2">The optional message is added to the public tracking history and included in the automatic status email when enabled.</p>
             </Card>
           )}
           <Card title="Share & links">
