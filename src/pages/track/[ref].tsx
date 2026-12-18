@@ -25,7 +25,7 @@ interface TrackResult {
   timelineOrder: 'newest_first' | 'oldest_first';
   notice: string;
   ambiguous?: boolean;
-  options?: { courierId: number | null; courierName: string; courierLogo: string | null }[];
+  options?: { courierId: number | null; courierName: string; courierLogo: string | null; courierWebsite?: string | null }[];
 }
 
 const place = (p: Place) => [p.city, p.state, p.country].filter(Boolean).join(', ') || '—';
@@ -89,7 +89,7 @@ export default function TrackResultPage() {
                 <div className="flex flex-col gap-2 mb-6">
                   {data.options.map((o) => (
                     <Link key={String(o.courierId)} to={`/track/${encodeURIComponent(ref)}?carrier=${o.courierId ?? ''}`} className="flex items-center gap-3 px-3 py-2 border border-border rounded-lg hover:bg-muted text-sm text-left">
-                      <CourierMark name={o.courierName} logo={o.courierLogo} size="sm" />{o.courierName}
+                      <CourierMark name={o.courierName} logo={o.courierLogo} website={o.courierWebsite} size="sm" />{o.courierName}
                     </Link>
                   ))}
                 </div>
@@ -135,7 +135,7 @@ export default function TrackResultPage() {
               </div>
               {courier && (
                 <div className="flex items-center gap-3">
-                  <CourierMark name={courier.name} logo={courier.logo} size="lg" />
+                  <CourierMark name={courier.name} logo={courier.logo} website={courier.website} size="lg" />
                   <div className="text-sm"><p className="font-semibold text-foreground">{courier.name}</p>{s.serviceName && <p className="text-muted-foreground">{s.serviceName}</p>}</div>
                 </div>
               )}
