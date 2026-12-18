@@ -26,7 +26,7 @@ interface Courier {
 }
 
 function CourierAvatar({ courier }: { courier: Courier }) {
-  return <div className="w-14 flex justify-center shrink-0"><CourierMark name={courier.name} logo={courier.logoUrl} size="md" /></div>;
+  return <div className="w-14 flex justify-center shrink-0"><CourierMark name={courier.name} logo={courier.logoUrl} website={courier.website} size="md" /></div>;
 }
 
 function CouriersContent() {
