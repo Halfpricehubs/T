@@ -53,7 +53,7 @@ export default async function handler(req: Request, res: Response) {
         // The same carrier number exists under several carriers: make the customer choose, never guess
         return res.json({
           ambiguous: true,
-          options: candidates.map((r) => ({ courierId: r.shipments.courierId, courierName: r.couriers?.name ?? 'Unspecified carrier', courierLogo: r.couriers?.logoUrl ?? null })),
+          options: candidates.map((r) => ({ courierId: r.shipments.courierId, courierName: r.couriers?.name ?? 'Unspecified carrier', courierLogo: r.couriers?.logoUrl ?? null, courierWebsite: r.couriers?.website ?? null })),
         });
       }
       match = candidates[0];
