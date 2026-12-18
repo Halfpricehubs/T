@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronDown, Search, Check } from 'lucide-react';
 import { CourierMark } from '@/components/CourierMark';
 
-export interface CourierOption { id: number; name: string; code: string; logoUrl?: string | null; isActive?: number }
+export interface CourierOption { id: number; name: string; code: string; logoUrl?: string | null; website?: string | null; isActive?: number }
 
 /** Searchable courier dropdown showing logos and names (spec 4.1). */
 export default function CourierSelect({ couriers, value, onChange, id }: { couriers: CourierOption[]; value: string; onChange: (id: string) => void; id?: string }) {
@@ -30,7 +30,7 @@ export default function CourierSelect({ couriers, value, onChange, id }: { couri
         className="w-full flex items-center justify-between gap-2 px-3 py-2 text-sm border border-input rounded-lg bg-background text-left focus:outline-none focus:ring-2 focus:ring-ring"
       >
         <span className="flex items-center gap-2 min-w-0">
-          {selected ? <><CourierMark name={selected.name} logo={selected.logoUrl} size="sm" /><span className="truncate">{selected.name}</span></> : <span className="text-muted-foreground">Select a courier…</span>}
+          {selected ? <><CourierMark name={selected.name} logo={selected.logoUrl} website={selected.website} size="sm" /><span className="truncate">{selected.name}</span></> : <span className="text-muted-foreground">Select a courier…</span>}
         </span>
         <ChevronDown size={15} className="shrink-0 text-muted-foreground" />
       </button>
@@ -47,7 +47,7 @@ export default function CourierSelect({ couriers, value, onChange, id }: { couri
               <li key={c.id} role="option" aria-selected={String(c.id) === value}>
                 <button type="button" onClick={() => { onChange(String(c.id)); setOpen(false); setQ(''); }}
                   className="w-full flex items-center gap-3 px-3 py-2 text-sm hover:bg-muted text-left">
-                  <CourierMark name={c.name} logo={c.logoUrl} size="sm" />
+                  <CourierMark name={c.name} logo={c.logoUrl} website={c.website} size="sm" />
                   <span className="flex-1 truncate">{c.name}</span>
                   {String(c.id) === value && <Check size={14} className="text-secondary" />}
                 </button>
